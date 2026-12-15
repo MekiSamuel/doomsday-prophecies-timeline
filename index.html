@@ -2,13 +2,3035 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./doomsday_prophecies_timeline.html" />
-  <title>Doomsday Prophecies &amp; Apocalyptic Myths — Timeline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doomsday Prophecies &amp; Apocalyptic Myths — Interactive Timeline (2800 BCE – 2026+)</title>
+  <meta name="description" content="Interactive chronological archive of recorded doomsday predictions, ancient apocalyptic literature, global eschatologies, and debunked end-of-the-world hoaxes from 2800 BCE through 2026 CE and beyond." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Doomsday Prophecies &amp; Apocalyptic Myths — Interactive Timeline" />
+  <meta property="og:description" content="Explore 60+ recorded doomsday predictions, world eschatologies, and debunked apocalyptic hoaxes from 2800 BCE to the far future with density scrubbers, analytics charts, and a Fact or Hoax quiz." />
+  <meta property="og:url" content="https://mekisamuel.github.io/doomsday-prophecies-timeline/" />
+  <meta property="og:image" content="https://mekisamuel.github.io/doomsday-prophecies-timeline/docs/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Timeline preview showing summary stats and the timeline density map" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Doomsday Prophecies &amp; Apocalyptic Myths — Interactive Timeline" />
+  <meta name="twitter:description" content="Interactive timeline tracking doomsday predictions, global eschatologies, and debunked apocalyptic hoaxes from 2800 BCE to 2026+." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23090c12'/><circle cx='32' cy='32' r='20' fill='none' stroke='%23f59e0b' stroke-width='4'/><path d='M32 18v14l10 6' fill='none' stroke='%232dd4bf' stroke-width='4' stroke-linecap='round'/></svg>" />
   <script>
-    window.location.replace("./doomsday_prophecies_timeline.html");
+    (function () {
+      try {
+        var saved = localStorage.getItem("doomsday-timeline-theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersLight ? "light" : "dark"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
   </script>
+  <style>
+    :root {
+      --bg: #090c12;
+      --bg-grad: radial-gradient(ellipse 90% 45% at 50% -10%, rgba(245, 158, 11, 0.13), transparent 65%),
+                 radial-gradient(circle at 12% 18%, #151c2c 0%, #090c12 58%);
+      --bg-elev: #111622;
+      --bg-card: #151b28;
+      --bg-card-hover: #1b2334;
+      --bg-glass: rgba(21, 27, 40, 0.86);
+      --border: #242f44;
+      --border-strong: #344461;
+      --card-hover-border: #44587d;
+      --text: #eef2f8;
+      --text-muted: #9aa7bd;
+      --text-dim: #6d7b92;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --hist-text: #fbbf24;
+      --myth: #f43f5e;
+      --myth-soft: rgba(244, 63, 94, 0.14);
+      --myth-text: #fda4af;
+      --literary: #2dd4bf;
+      --literary-soft: rgba(45, 212, 191, 0.14);
+      --lit-text: #5eead4;
+      --cat-soft: rgba(148, 163, 184, 0.13);
+      --modal-backdrop: rgba(5, 8, 13, 0.78);
+      --scrubber-ring: rgba(255, 255, 255, 0.16);
+      --radius: 14px;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-grad: radial-gradient(ellipse 90% 45% at 50% -10%, rgba(217, 119, 6, 0.10), transparent 65%),
+                 radial-gradient(circle at 12% 18%, #e6edf8 0%, #f3f6fb 58%);
+      --bg-elev: #eaf0f7;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9fbfe;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --border: #d5dfec;
+      --border-strong: #b6c4d8;
+      --card-hover-border: #94a3b8;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --hist-text: #b45309;
+      --myth: #e11d48;
+      --myth-soft: rgba(225, 29, 72, 0.11);
+      --myth-text: #be123c;
+      --literary: #0d9488;
+      --literary-soft: rgba(13, 148, 136, 0.12);
+      --lit-text: #0f766e;
+      --cat-soft: rgba(100, 116, 139, 0.12);
+      --modal-backdrop: rgba(15, 23, 42, 0.45);
+      --scrubber-ring: rgba(15, 23, 42, 0.16);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+    }
+
+    /* Ambient Celestial Canvas & Top Scroll Progress */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent), var(--literary), var(--myth));
+      box-shadow: 0 0 12px var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 22px;
+      padding: 24px 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--literary), var(--myth), var(--accent));
+      background-size: 200% 100%;
+      animation: gradientSlide 8s linear infinite;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      top: -180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft), transparent 68%);
+      pointer-events: none;
+      animation: floatGlow 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes gradientSlide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+      100% { transform: translate(-28px, 18px) scale(1.12); opacity: 1; }
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--hist-text);
+      font-weight: 800;
+    }
+
+    .span-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3.6vw, 39px);
+      line-height: 1.14;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      margin: 9px 0 0;
+      color: var(--text-muted);
+      max-width: 720px;
+      font-size: 14.5px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #fbbf24;
+      border-color: #fbbf24;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 27px;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+
+    /* Overview & Scrubber */
+    .scrubber-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .scrubber-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .scrubber-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .scrubber-wrap {
+      position: relative;
+    }
+
+    .scrubber-track {
+      position: relative;
+      height: 54px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .scrubber-axis {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      height: 2px;
+      background: var(--border-strong);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .scrubber-node {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      border: 2px solid var(--bg-elev);
+      padding: 0;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .scrubber-node:hover {
+      transform: translate(-50%, -50%) scale(1.65);
+      z-index: 6;
+      box-shadow: 0 0 0 4px var(--scrubber-ring);
+    }
+
+    .scrubber-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 15;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .scrubber-tooltip.visible { opacity: 1; }
+
+    .scrubber-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 7px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .proportion-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-elev);
+      margin-top: 12px;
+      gap: 2px;
+    }
+
+    .prop-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+      cursor: pointer;
+    }
+
+    .era-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .era-jump-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 4px;
+    }
+
+    .era-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .era-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-box input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .select-wrap {
+      flex: 0 1 205px;
+      min-width: 165px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--hist-text);
+    }
+
+    .pill.active-myth {
+      background: var(--myth-soft);
+      border-color: var(--myth);
+      color: var(--myth-text);
+    }
+
+    .pill.active-literary {
+      background: var(--literary-soft);
+      border-color: var(--literary);
+      color: var(--lit-text);
+    }
+
+    .view-switch {
+      margin-left: auto;
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .view-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    .results-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Vertical Timeline with Desktop Date Gutter */
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--border) 15%, var(--border) 85%, var(--myth));
+    }
+
+    .timeline::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 14px;
+      width: 4px;
+      height: 46px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+      opacity: 0.75;
+      pointer-events: none;
+      animation: spinePulse 6s ease-in-out infinite;
+    }
+
+    @keyframes spinePulse {
+      0% { top: 2%; opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { top: 94%; opacity: 0; }
+    }
+
+    .era-divider {
+      position: relative;
+      margin: 30px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      scroll-margin-top: 20px;
+    }
+
+    .era-divider:first-child { margin-top: 8px; }
+
+    .era-divider::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      transform: rotate(45deg);
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .era-badge {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--hist-text);
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .era-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .tl-row {
+      position: relative;
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tl-row.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .era-divider {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .era-divider.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tl-gutter {
+      display: none;
+    }
+
+    .tl-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 19px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    .tl-card::after, .h-card::after, .stat-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 158, 11, 0.10), transparent 60%);
+      transition: opacity 0.22s ease;
+    }
+
+    .tl-card.type-myth::after, .h-card.type-myth::after {
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 63, 94, 0.12), transparent 60%);
+    }
+
+    .tl-card.type-literary::after, .h-card.type-literary::after {
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.12), transparent 60%);
+    }
+
+    .tl-card:hover::after, .h-card:hover::after, .stat-card:hover::after {
+      opacity: 1;
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tl-card:hover {
+      transform: translateX(4px);
+      background: var(--bg-card-hover);
+      border-color: var(--card-hover-border);
+      border-left-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .tl-card.type-myth {
+      border-style: dashed;
+      border-left-style: solid;
+      border-color: rgba(244, 63, 94, 0.45);
+      border-left-color: var(--myth);
+    }
+
+    .tl-card.type-myth:hover {
+      border-color: var(--myth);
+    }
+
+    .tl-card.type-literary {
+      border-color: rgba(45, 212, 191, 0.4);
+      border-left-color: var(--literary);
+    }
+
+    .tl-card.type-literary:hover {
+      border-color: var(--literary);
+    }
+
+    .tl-node {
+      position: absolute;
+      left: -27px;
+      top: 22px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--border-strong);
+      z-index: 2;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tl-row:hover .tl-node {
+      transform: scale(1.35);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+
+    .tl-row.type-myth:hover .tl-node {
+      box-shadow: 0 0 0 5px var(--myth-soft);
+    }
+
+    .tl-row.type-literary:hover .tl-node {
+      box-shadow: 0 0 0 5px var(--literary-soft);
+    }
+
+    .tl-row:last-child .tl-node {
+      animation: nodeBeacon 2.4s ease-in-out infinite;
+    }
+
+    @keyframes nodeBeacon {
+      0%, 100% { box-shadow: 0 0 0 1px var(--border-strong), 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 1px var(--border-strong), 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+
+    .view-enter {
+      animation: viewFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes viewFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tl-row.type-myth .tl-node { background: var(--myth); }
+    .tl-row.type-literary .tl-node { background: var(--literary); }
+
+    @media (min-width: 820px) {
+      .timeline {
+        padding-left: 0;
+      }
+
+      .timeline::before {
+        left: 176px;
+      }
+
+      .timeline::after {
+        left: 175px;
+      }
+
+      .era-divider {
+        padding-left: 204px;
+      }
+
+      .era-divider::before {
+        left: 171px;
+      }
+
+      .tl-row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 44px;
+        align-items: start;
+      }
+
+      .tl-gutter {
+        display: block;
+        text-align: right;
+        padding-top: 15px;
+      }
+
+      .tl-gutter-date {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.3;
+      }
+
+      .tl-gutter-order {
+        font-size: 11.5px;
+        color: var(--text-dim);
+        margin-top: 2px;
+      }
+
+      .tl-node {
+        left: 170.5px;
+        top: 20px;
+      }
+
+      .card-date-inline {
+        display: none;
+      }
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .date-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-hist { background: var(--accent-soft); color: var(--hist-text); }
+    .tag-myth { background: var(--myth-soft); color: var(--myth-text); }
+    .tag-lit { background: var(--literary-soft); color: var(--lit-text); }
+    .tag-cat { background: var(--cat-soft); color: var(--text-muted); }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .card-source {
+      font-size: 13px;
+      color: var(--hist-text);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .tl-card.type-myth .card-source, .h-card.type-myth .card-source { color: var(--myth-text); }
+    .tl-card.type-literary .card-source, .h-card.type-literary .card-source { color: var(--lit-text); }
+
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Horizontal View */
+    .h-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .h-timeline-wrap {
+      overflow-x: auto;
+      padding: 26px 10px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      scroll-behavior: smooth;
+    }
+
+    .h-timeline {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+      min-width: max-content;
+      padding: 18px 16px 8px;
+      position: relative;
+    }
+
+    .h-timeline::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--literary), var(--myth));
+    }
+
+    .h-card {
+      position: relative;
+      width: 320px;
+      flex: 0 0 320px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .h-card::before {
+      content: "";
+      position: absolute;
+      top: -26px;
+      left: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg-elev);
+      box-shadow: 0 0 0 1px var(--border-strong);
+    }
+
+    .h-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .h-card.type-myth {
+      border-style: dashed;
+      border-top-style: solid;
+      border-color: rgba(244, 63, 94, 0.5);
+      border-top-color: var(--myth);
+    }
+    .h-card.type-myth::before { background: var(--myth); }
+
+    .h-card.type-literary {
+      border-color: rgba(45, 212, 191, 0.45);
+      border-top-color: var(--literary);
+    }
+    .h-card.type-literary::before { background: var(--literary); }
+
+    /* Table View */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      position: sticky;
+      top: 0;
+    }
+
+    tr:hover td {
+      background: var(--bg-card-hover);
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      animation: modalIn 0.16s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-close {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      font-size: 19px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover { border-color: var(--accent); }
+
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.18s ease;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Scrubber Mode Switch & Analytics Charts */
+    .scrubber-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seg-switch {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+    }
+
+    .analytics-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .analytics-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chart-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .chart-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-box-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 145px) 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .bar-row:hover {
+      background: var(--bg-card);
+      border-color: var(--border);
+    }
+
+    .bar-row.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .bar-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-row.active .bar-label {
+      color: var(--hist-text);
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--literary));
+      transition: width 0.3s ease;
+    }
+
+    .bar-row.active .bar-fill {
+      background: var(--accent);
+    }
+
+    .bar-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .toggle-chip.active {
+      background: var(--literary-soft);
+      border-color: var(--literary);
+      color: var(--lit-text);
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag-region {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .tag-trigger {
+      background: rgba(139, 92, 246, 0.12);
+      color: #c4b5fd;
+    }
+
+    html[data-theme="light"] .tag-trigger {
+      color: #6d28d9;
+      background: rgba(109, 40, 217, 0.10);
+    }
+
+    .source-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    /* Fact or Hoax Quiz Modal */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-prompt-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-choice {
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .quiz-choice:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .quiz-choice.correct {
+      background: var(--literary-soft);
+      border-color: var(--literary);
+      color: var(--lit-text);
+    }
+
+    .quiz-choice.wrong {
+      background: var(--myth-soft);
+      border-color: var(--myth);
+      color: var(--myth-text);
+    }
+
+    .quiz-feedback {
+      border-radius: 11px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .quiz-feedback.correct { border-color: var(--literary); }
+    .quiz-feedback.wrong { border-color: var(--myth); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #ambientCanvas { display: none !important; }
+      .tl-row, .era-divider { opacity: 1 !important; transform: none !important; }
+    }
+
+    @media print {
+      #ambientCanvas, .scroll-progress, .hero-actions, .scrubber-panel, .controls, .back-top, .modal-backdrop { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .tl-row, .era-divider { opacity: 1 !important; transform: none !important; }
+      .tl-card { break-inside: avoid; box-shadow: none !important; }
+    }
+  </style>
 </head>
 <body>
-  <p>Redirecting to <a href="./doomsday_prophecies_timeline.html">doomsday_prophecies_timeline.html</a>...</p>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="eyebrow-row">
+          <span class="eyebrow">Chronological Archive &amp; Myth Tracker</span>
+          <span class="span-chip" id="heroSpanChip">2800 BCE – 2026 CE</span>
+          <span class="span-chip" id="dataSourceChip" title="Active dataset source">Embedded Offline Data</span>
+        </div>
+        <h1>Doomsday Prophecies &amp; Apocalyptic Myths</h1>
+        <p class="subtitle">
+          Interactive timeline spanning from the apocryphal 2800 BCE &ldquo;Assyrian tablet&rdquo; myth and ancient Mesopotamian clay omens through global eschatologies, 2026 CE, and far-future horizons.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button id="quizBtn" class="btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Fact or Hoax? Quiz
+        </button>
+        <button id="themeToggleBtn" class="btn" type="button" aria-label="Toggle light or dark theme"></button>
+        <label class="btn" for="csvInput">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Load CSV
+        </label>
+        <input id="csvInput" type="file" accept=".csv" class="hidden" />
+        <button id="exportBtn" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Filtered CSV
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <section class="scrubber-panel">
+      <div class="scrubber-header">
+        <div class="scrubber-controls">
+          <span class="scrubber-title">Timeline Density Map</span>
+          <div class="seg-switch" id="scrubberModeSwitch" role="group" aria-label="Scrubber spacing mode">
+            <button class="seg-btn active" data-mode="rank" type="button">Rank-Spaced</button>
+            <button class="seg-btn" data-mode="linear" type="button">True-Time</button>
+            <button class="seg-btn" data-mode="log" type="button">Log-Recent</button>
+          </div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background: var(--accent);"></span>Historical Prediction</span>
+          <span class="legend-item"><span class="dot" style="background: var(--literary);"></span>Literary / Mythic</span>
+          <span class="legend-item"><span class="dot" style="background: var(--myth);"></span>Apocryphal / Hoax</span>
+        </div>
+      </div>
+      <div class="scrubber-wrap">
+        <div class="scrubber-tooltip" id="scrubberTooltip"></div>
+        <div class="scrubber-track" id="scrubberTrack">
+          <div class="scrubber-axis"></div>
+        </div>
+      </div>
+      <div class="scrubber-ticks" id="scrubberTicks"></div>
+      <div class="proportion-bar" id="proportionBar" title="Click a segment to filter by record type"></div>
+      <div class="era-jump-bar" id="eraJumpBar"></div>
+    </section>
+
+    <section class="analytics-panel">
+      <div class="analytics-head">
+        <span class="scrubber-title">Century &amp; Category Breakdown (Click Bars to Filter)</span>
+        <button id="toggleChartsBtn" class="btn" type="button" style="padding: 5px 11px; font-size: 12px;">Hide Charts</button>
+      </div>
+      <div class="analytics-grid" id="analyticsGrid">
+        <div class="chart-box">
+          <div class="chart-box-head">
+            <span class="chart-box-title">Predictions by Period</span>
+            <span id="centuryClearHint" style="font-size: 11px; color: var(--text-dim);">Click a bar to filter</span>
+          </div>
+          <div class="bar-list" id="centuryChart"></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-box-head">
+            <span class="chart-box-title">Breakdown</span>
+            <div class="seg-switch" id="breakdownDimensionSwitch" role="group" aria-label="Breakdown dimension">
+              <button class="seg-btn active" data-dim="category" type="button">Category</button>
+              <button class="seg-btn" data-dim="trigger" type="button">Trigger</button>
+              <button class="seg-btn" data-dim="region" type="button">Region</button>
+            </div>
+          </div>
+          <div class="bar-list" id="dimensionChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="search" placeholder="Search prophet, event, region, trigger, or keyword (e.g., Assyrian, Nibiru, Newton)..." />
+          <span class="kbd-hint">/</span>
+        </div>
+        <div class="select-wrap">
+          <select id="eraSelect" aria-label="Filter by era"><option value="ALL">All Eras</option></select>
+        </div>
+        <div class="select-wrap">
+          <select id="categorySelect" aria-label="Filter by category"><option value="ALL">All Categories</option></select>
+        </div>
+        <div class="select-wrap">
+          <select id="regionSelect" aria-label="Filter by region"><option value="ALL">All Regions</option></select>
+        </div>
+        <div class="select-wrap">
+          <select id="triggerSelect" aria-label="Filter by trigger"><option value="ALL">All Triggers</option></select>
+        </div>
+        <button id="sortBtn" class="btn" type="button">Sort: Oldest → Newest</button>
+      </div>
+
+      <div class="controls-row">
+        <div class="pills" id="typePills">
+          <button class="pill active" data-type="ALL" type="button">All Records</button>
+          <button class="pill" data-type="Historical Prediction" type="button">Historical Predictions</button>
+          <button class="pill" data-type="Literary / Mythic" type="button">Literary / Mythic</button>
+          <button class="pill" data-type="Apocryphal / Hoax" type="button">Apocryphal / Hoaxes</button>
+        </div>
+
+        <button id="farFutureToggle" class="toggle-chip" type="button" aria-pressed="false" title="Toggle far-future entries beyond 2026 (e.g. Newton 2060, Talmudic 2240)">
+          Far Future (2027+)
+        </button>
+
+        <div class="view-switch">
+          <button class="view-btn active" data-view="vertical" type="button">Timeline</button>
+          <button class="view-btn" data-view="horizontal" type="button">Horizontal</button>
+          <button class="view-btn" data-view="table" type="button">Table</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-meta">
+      <span id="resultsCount"></span>
+      <button id="resetBtn" class="btn hidden" type="button" style="padding: 5px 10px; font-size: 12px;">Reset Filters</button>
+    </div>
+
+    <main id="timelineRoot"></main>
+  </div>
+
+  <button id="backTopBtn" class="btn back-top" type="button" aria-label="Scroll back to top">↑ Top</button>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <div id="modalTags" class="tags" style="margin-bottom: 8px;"></div>
+          <h2 id="modalTitle" style="margin: 0; font-size: 22px; line-height: 1.25;"></h2>
+          <div id="modalSource" style="margin-top: 5px; font-weight: 600;"></div>
+        </div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div style="margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <span id="modalDate" class="date-pill"></span>
+        <span id="modalEra" class="date-pill" style="color: var(--text-muted);"></span>
+        <span id="modalRegion" class="date-pill" style="color: var(--text-muted);"></span>
+        <span id="modalTrigger" class="date-pill" style="color: var(--text-muted);"></span>
+        <span id="modalStatus" class="date-pill" style="color: var(--text-muted);"></span>
+      </div>
+      <p id="modalDesc" style="margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.65;"></p>
+      <div class="modal-nav">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="prevModalBtn" class="btn" type="button">← Previous</button>
+          <button id="nextModalBtn" class="btn" type="button">Next →</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="modalSourceLink" class="btn source-link-btn hidden" href="#" target="_blank" rel="noopener noreferrer">Source / Fact-Check ↗</a>
+          <button id="copyLinkBtn" class="btn" type="button">Copy Link</button>
+          <button id="copyModalBtn" class="btn" type="button">Copy Summary</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="quizModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 4px;">Interactive Challenge</div>
+          <h2 id="quizTitle" style="margin: 0; font-size: 22px; line-height: 1.25;">Fact or Hoax?</h2>
+        </div>
+        <button id="quizClose" class="modal-close" type="button" aria-label="Close quiz">×</button>
+      </div>
+      <div class="quiz-meta" id="quizMeta"></div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_DATA = [{"order":1,"predicted_date_or_era":"c. 2800 BCE (Claimed)","sort_year":-2800,"era":"Ancient Mesopotamia","record_type":"Apocryphal / Hoax","region":"Mesopotamia","trigger":"Folklore / Hoax","source_or_prophet":"Unknown (20th-Century Urban Legend)","event_or_prediction_title":"2800 BCE \"Assyrian Clay Tablet\" Myth","category":"Apocryphal / Hoax","description":"Viral internet quote claiming an Assyrian tablet warns 'the end of the world is evidently approaching' because bribery is common, children disobey parents, and 'every man wants to write a book.' Debunked by historians and Quote Investigator: traced to early 1900s publications, and Assyria did not exist in 2800 BCE.","status":"Apocryphal / Debunked Myth","source_url":"https://quoteinvestigator.com/2012/10/22/world-end/"},{"order":2,"predicted_date_or_era":"c. 2000-1600 BCE","sort_year":-2000,"era":"Ancient Mesopotamia","record_type":"Historical Prediction","region":"Mesopotamia","trigger":"Celestial / Eclipse","source_or_prophet":"Babylonian Scribes (British Museum Tablets)","event_or_prediction_title":"Babylonian Lunar Eclipse Omen Tablets","category":"Celestial Omen","description":"Four ~4,000-year-old Old Babylonian cuneiform tablets (translated by Andrew George and Junko Taniguchi) treating lunar eclipses as divine warnings of pestilence, death of kings, fall of dynasties, and a world-destroying deluge.","status":"Symbolic / Non-dated Omen","source_url":"https://en.wikipedia.org/wiki/Enuma_Anu_Enlil"},{"order":3,"predicted_date_or_era":"c. 1800-1700 BCE","sort_year":-1800,"era":"Ancient Mesopotamia","record_type":"Literary / Mythic","region":"Mesopotamia","trigger":"Mythic / Cosmic Cycle","source_or_prophet":"Atrahasis & Epic of Gilgamesh (Tablet XI)","event_or_prediction_title":"Mesopotamian Great Flood Tablets","category":"Mythic Cataclysm","description":"Old Babylonian cuneiform epics (rooted in earlier Sumerian tradition) containing the oldest surviving written accounts of the gods deciding to wipe out humanity in a cataclysmic global flood.","status":"Mythic / Literary Record","source_url":"https://en.wikipedia.org/wiki/Atra-Hasis"},{"order":4,"predicted_date_or_era":"c. 1000-500 BCE (3,000-Year Cycle)","sort_year":-600,"era":"Ancient Persia & South Asia","record_type":"Literary / Mythic","region":"Persia / Central Asia","trigger":"Mythic / Cosmic Cycle","source_or_prophet":"Zoroastrian Avesta / Bundahishn","event_or_prediction_title":"Zoroastrian Frashokereti Renovation","category":"Religious / Eschatological","description":"Ancient Persian Zoroastrian eschatology describing Frashokereti—the final cosmic renovation when Ahura Mazda defeats evil, melts metals in a purifying ordeal, and restores an immortal world.","status":"Unfulfilled / Literary Eschatology","source_url":"https://en.wikipedia.org/wiki/Frashokereti"},{"order":5,"predicted_date_or_era":"c. 300 BCE-499 CE (432,000-Year Cycle)","sort_year":-400,"era":"Ancient Persia & South Asia","record_type":"Literary / Mythic","region":"South Asia","trigger":"Mythic / Cosmic Cycle","source_or_prophet":"Hindu Puranas & Mahabharata","event_or_prediction_title":"Hindu Kali Yuga & Kalki Cycle","category":"Religious / Eschatological","description":"Classical Hindu cosmology places the present age in the Kali Yuga—traditionally dated as starting in 3102 BCE and lasting 432,000 years—culminating in Kalki's arrival to end the degenerate age and restart the Satya Yuga.","status":"Ongoing Cosmic Cycle","source_url":"https://en.wikipedia.org/wiki/Kali_Yuga"},{"order":6,"predicted_date_or_era":"c. 300-250 BCE","sort_year":-300,"era":"Second Temple / Early Jewish","record_type":"Literary / Mythic","region":"Levant & Mediterranean","trigger":"Prophetic / Scriptural","source_or_prophet":"1 Enoch (Book of Watchers)","event_or_prediction_title":"1 Enoch Apocalyptic Vision","category":"Religious / Eschatological","description":"Preserved among the Dead Sea Scrolls and widely considered the oldest surviving full apocalyptic text, depicting cosmic geography, fallen Watchers, and a sweeping final divine judgment.","status":"Unfulfilled / Literary Eschatology","source_url":"https://en.wikipedia.org/wiki/Book_of_Enoch"},{"order":7,"predicted_date_or_era":"c. 165 BCE","sort_year":-165,"era":"Second Temple / Early Jewish","record_type":"Literary / Mythic","region":"Levant & Mediterranean","trigger":"Prophetic / Scriptural","source_or_prophet":"Book of Daniel","event_or_prediction_title":"Book of Daniel Prophetic Timeline","category":"Religious / Eschatological","description":"Canonical Hebrew Bible apocalyptic text composed during the Maccabean crisis, outlining a sequence of empires leading to a final end-time resurrection and divine judgment.","status":"Unfulfilled / Literary Eschatology","source_url":"https://en.wikipedia.org/wiki/Book_of_Daniel"},{"order":8,"predicted_date_or_era":"c. 50-90 CE","sort_year":50,"era":"1st-5th Century CE","record_type":"Historical Prediction","region":"Levant & Mediterranean","trigger":"Prophetic / Scriptural","source_or_prophet":"Early Christian Communities / Book of Revelation","event_or_prediction_title":"Early Christian Imminent Second Coming","category":"Religious / Eschatological","description":"Early Christian believers and apocalyptic texts anticipated the swift collapse of the Roman Empire, the Second Coming of Christ, and the end of the age within their lifetimes.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Book_of_Revelation"},{"order":9,"predicted_date_or_era":"c. 156-179 CE","sort_year":156,"era":"1st-5th Century CE","record_type":"Historical Prediction","region":"Levant & Mediterranean","trigger":"Prophetic / Scriptural","source_or_prophet":"Montanus, Priscilla, and Maximilla","event_or_prediction_title":"Montanist New Jerusalem Prediction","category":"Religious / Eschatological","description":"Montanists in Phrygia claimed the heavenly Jerusalem would descend in Pepuza, Asia Minor; Maximilla declared that after her death there would be only the end of the world.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Montanism"},{"order":10,"predicted_date_or_era":"365 CE","sort_year":365,"era":"1st-5th Century CE","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Hilarius of Poitiers","event_or_prediction_title":"Hilarius of Poitiers 365 Prediction","category":"Religious / Eschatological","description":"Christian bishop and theologian Hilarius of Poitiers predicted that the end of the world would occur within the year 365 CE.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Hilary_of_Poitiers"},{"order":11,"predicted_date_or_era":"375 CE","sort_year":375,"era":"1st-5th Century CE","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Victorinus","event_or_prediction_title":"Victorinus End of the World Prediction","category":"Religious / Eschatological","description":"Early Christian writer Victorinus predicted that the end of the world would occur in 375 CE.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Victorinus_of_Pettau"},{"order":12,"predicted_date_or_era":"375-400 CE","sort_year":400,"era":"1st-5th Century CE","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Martin of Tours","event_or_prediction_title":"Martin of Tours Pre-400 CE Warning","category":"Religious / Eschatological","description":"Martin of Tours stated that the world would end before the year 400 CE, writing that there was no doubt the Antichrist had already been born.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Martin_of_Tours"},{"order":13,"predicted_date_or_era":"500 CE","sort_year":500,"era":"1st-5th Century CE","record_type":"Historical Prediction","region":"Levant & Mediterranean","trigger":"Numerology","source_or_prophet":"Hippolytus of Rome, Sextus Julius Africanus, Irenaeus","event_or_prediction_title":"500 CE Second Coming Calculation","category":"Religious / Eschatological","description":"Independently calculated Jesus would return by 500 CE, with Hippolytus basing the timeline on the dimensions of Noah's Ark and 5,500 years from creation.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Hippolytus_of_Rome"},{"order":14,"predicted_date_or_era":"793-800 CE","sort_year":793,"era":"Medieval","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Beatus of Liébana","event_or_prediction_title":"Beatus of Liébana Apocalypse Prophecy","category":"Religious / Eschatological","description":"Spanish monk Beatus of Liébana prophesied the end of the world to large crowds in Spain (cited as April 6, 793 / Easter Sunday 800 CE), causing widespread panic until the day passed.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Beatus_of_Li%C3%A9bana"},{"order":15,"predicted_date_or_era":"960-1000 CE","sort_year":1000,"era":"Medieval","record_type":"Apocryphal / Hoax","region":"Europe","trigger":"Folklore / Hoax","source_or_prophet":"Pope Sylvester II Folklore / Later Historians","event_or_prediction_title":"The \"Terror of 1000\" Millennial Panic Myth","category":"Apocryphal / Hoax","description":"Popular folklore claims Western Europe panicked in Rome around Pope Sylvester II expecting the world to end in 1000 CE. Modern historians note widespread millennial panic was largely a myth invented and exaggerated in later centuries.","status":"Exaggerated Historical Myth","source_url":"https://en.wikipedia.org/wiki/Year_1000"},{"order":16,"predicted_date_or_era":"c. 1000-1220 CE (Poetic & Prose Edda)","sort_year":1005,"era":"Medieval","record_type":"Literary / Mythic","region":"Europe","trigger":"Mythic / Cosmic Cycle","source_or_prophet":"Old Norse Eddic Tradition (Völuspá / Snorri Sturluson)","event_or_prediction_title":"Norse Ragnarök Twilight of the Gods","category":"Mythic Cataclysm","description":"Preserved in the Poetic Edda (Völuspá) and Snorri Sturluson's Prose Edda, Ragnarök foretells Fimbulwinter, cosmic battles among gods and giants, Earth's submersion in the sea, and eventual rebirth.","status":"Mythic / Literary Record","source_url":"https://en.wikipedia.org/wiki/Ragnar%C3%B6k"},{"order":17,"predicted_date_or_era":"1052 CE","sort_year":1052,"era":"Medieval","record_type":"Historical Prediction","region":"East Asia","trigger":"Calendar Rollover","source_or_prophet":"Heian Japanese Buddhist Chroniclers","event_or_prediction_title":"Onset of Mappō (Latter Day of the Law)","category":"Religious / Eschatological","description":"Calculated as 2,000 years after the Buddha's parinirvana, 1052 CE was widely treated in Heian Japan as the start of Mappō—a degenerate final era of spiritual decline—prompting sūtra burials and Pure Land devotion.","status":"Symbolic / Era Transition","source_url":"https://en.wikipedia.org/wiki/Three_Ages_of_Buddhism"},{"order":18,"predicted_date_or_era":"September 1186","sort_year":1186,"era":"Medieval","record_type":"Historical Prediction","region":"Europe","trigger":"Planetary Alignment","source_or_prophet":"Astrologers of Toledo","event_or_prediction_title":"Toledo Planetary Alignment Apocalypse","category":"Astrological / Astronomical","description":"Astrologers in Toledo predicted a catastrophic apocalypse driven by planetary alignments in September 1186, prompting many people to construct caves and shelters.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":19,"predicted_date_or_era":"1260","sort_year":1260,"era":"Medieval","record_type":"Historical Prediction","region":"Europe","trigger":"Numerology","source_or_prophet":"Joachim of Fiore","event_or_prediction_title":"Joachim of Fiore Antichrist Reign","category":"Religious / Eschatological","description":"Italian mystic Joachim of Fiore asserted that the millennial reign of the Antichrist and end of the current age would begin between 1200 and 1260 based on a 1,260-day/year prophetic calculation.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Joachim_of_Fiore"},{"order":20,"predicted_date_or_era":"1284","sort_year":1284,"era":"Medieval","record_type":"Historical Prediction","region":"Europe","trigger":"Numerology","source_or_prophet":"Pope Innocent III","event_or_prediction_title":"Innocent III 666-Year Prediction","category":"Religious / Eschatological","description":"Pope Innocent III predicted that the world would end 666 years after the rise of Islam.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Pope_Innocent_III"},{"order":21,"predicted_date_or_era":"1346-1350","sort_year":1346,"era":"Medieval","record_type":"Historical Prediction","region":"Europe","trigger":"Pestilence / Social","source_or_prophet":"European Plague Witnesses","event_or_prediction_title":"Black Death Apocalyptic Panic","category":"Social / Pestilence Panic","description":"Though not pinned to a single predicted calendar date, the devastation of the Bubonic Plague led millions across Europe to believe the literal apocalypse and arrival of the Antichrist were underway.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Black_Death"},{"order":22,"predicted_date_or_era":"1365","sort_year":1365,"era":"Medieval","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Pope Urban V / Catholic Church Calculation","event_or_prediction_title":"1365 Recalculated Apocalypse","category":"Religious / Eschatological","description":"A recalculation of earlier medieval prophetic figures computed 1365 as the year the apocalypse would occur.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":23,"predicted_date_or_era":"1368-1370","sort_year":1368,"era":"Medieval","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Jean de Roquetaillade","event_or_prediction_title":"Roquetaillade Antichrist and Millennium","category":"Religious / Eschatological","description":"French Franciscan friar Jean de Roquetaillade predicted the Antichrist would arrive in 1366, followed by the Millennium in 1368 or 1370.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/John_of_Rupescissa"},{"order":24,"predicted_date_or_era":"1492","sort_year":1492,"era":"Medieval","record_type":"Historical Prediction","region":"Europe","trigger":"Calendar Rollover","source_or_prophet":"Russian Orthodox Christians (Anno Mundi 7000)","event_or_prediction_title":"Byzantine 7th Millennium End","category":"Religious / Eschatological","description":"Marked the end of the 7th millennium in the Byzantine calendar (7,000 years from creation); many expected Christ's return, and the Church stopped computing Easter tables past 1492.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Byzantine_calendar"},{"order":25,"predicted_date_or_era":"1504","sort_year":1504,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Sandro Botticelli","event_or_prediction_title":"Botticelli Tribulation Belief","category":"Religious / Eschatological","description":"Painter Sandro Botticelli believed he was living during the Tribulation and that the apocalyptic millennium would occur around 3.5 years after 1500, expressed in his painting The Mystical Nativity.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/The_Mystical_Nativity"},{"order":26,"predicted_date_or_era":"1507","sort_year":1507,"era":"Early Modern","record_type":"Historical Prediction","region":"Mesoamerica","trigger":"Calendar Rollover","source_or_prophet":"Mexica (Aztec) Priesthood","event_or_prediction_title":"Aztec New Fire Ceremony & Fifth Sun Fear","category":"Religious / Eschatological","description":"At the close of each 52-year Xiuhmolpilli calendar round—most famously in 1507 under Moctezuma II—the Mexica extinguished all fires amid dread that the Fifth Sun would end in earthquakes if the new sacred fire failed to ignite.","status":"Unfulfilled / Ritual Renewal","source_url":"https://en.wikipedia.org/wiki/New_Fire_ceremony"},{"order":27,"predicted_date_or_era":"February 1, 1524","sort_year":1524,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Planetary Alignment","source_or_prophet":"London Astrologers","event_or_prediction_title":"1524 London Thames Great Flood","category":"Astrological / Astronomical","description":"London astrologers predicted a catastrophic flood starting from the Thames on February 1, 1524 (linked to alignments in Pisces), prompting thousands to flee to high ground.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":28,"predicted_date_or_era":"1528","sort_year":1528,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Hans Hut","event_or_prediction_title":"Hans Hut Anabaptist Apocalypse","category":"Religious / Eschatological","description":"Anabaptist leader Hans Hut predicted God would destroy the world (specifically the Ottoman Empire) and hand power to the elect; Hut was imprisoned and died before the year ended.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Hans_Hut"},{"order":29,"predicted_date_or_era":"October 1533 (Oct 3 / Oct 19)","sort_year":1533,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Numerology","source_or_prophet":"Michael Stifel","event_or_prediction_title":"Michael Stifel Judgment Day Calculation","category":"Religious / Eschatological","description":"German Lutheran mathematician Michael Stifel calculated Judgment Day would begin at 8:00 AM in October 1533; locals abandoned their crops, and Stifel was later jailed after the date failed.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Michael_Stifel"},{"order":30,"predicted_date_or_era":"April 5, 1534","sort_year":1534,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Jan van Leiden & Münster Anabaptists","event_or_prediction_title":"Münster New Jerusalem Prophecy","category":"Religious / Eschatological","description":"Jan van Leiden and the Anabaptists claimed Münster, Germany would be spared during the destruction of the world and become the New Jerusalem; van Leiden was later executed.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/M%C3%BCnster_rebellion"},{"order":31,"predicted_date_or_era":"1600","sort_year":1600,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Martin Luther","event_or_prediction_title":"Martin Luther End-Time Estimate","category":"Religious / Eschatological","description":"Protestant Reformer Martin Luther predicted the end of the world would occur no later than 1600 (while noting it could happen much sooner).","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Martin_Luther"},{"order":32,"predicted_date_or_era":"1648 / 1666","sort_year":1648,"era":"Early Modern","record_type":"Historical Prediction","region":"Levant & Mediterranean","trigger":"Numerology","source_or_prophet":"Sabbatai Zevi / European 666 Panic","event_or_prediction_title":"Sabbatai Zevi & Year of the Beast","category":"Religious / Eschatological","description":"Sabbatai Zevi used Kabbalistic calculations to pinpoint 1648 for redemption and later shifted to 1666, coinciding with widespread European panic over the number 666.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Sabbatai_Zevi"},{"order":33,"predicted_date_or_era":"1688 / 1700","sort_year":1688,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Numerology","source_or_prophet":"John Napier","event_or_prediction_title":"John Napier Revelation Calculation","category":"Religious / Eschatological","description":"Scottish mathematician and inventor of logarithms John Napier calculated from the Book of Revelation that the world would end in 1688, later revising his date to 1700.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/John_Napier"},{"order":34,"predicted_date_or_era":"1694","sort_year":1694,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"John Cordwell / The Philadelphians","event_or_prediction_title":"Philadelphians 1694 Apocalypse","category":"Religious / Eschatological","description":"John Cordwell and the Philadelphians calculated that the apocalypse would occur in 1694 based on the Book of Revelation.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Philadelphians"},{"order":35,"predicted_date_or_era":"October 13, 1736","sort_year":1736,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Comet / Impact","source_or_prophet":"William Whiston","event_or_prediction_title":"William Whiston Comet Impact Prediction","category":"Astrological / Astronomical","description":"English mathematician and theologian William Whiston calculated that a comet would collide with and destroy Earth on October 13, 1736.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/William_Whiston"},{"order":36,"predicted_date_or_era":"1757","sort_year":1757,"era":"Early Modern","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Emanuel Swedenborg","event_or_prediction_title":"Swedenborg Spiritual Last Judgment","category":"Religious / Eschatological","description":"Swedish theologian Emanuel Swedenborg claimed the Last Judgment occurred in the spiritual world in 1757, marking the end of the old Christian church.","status":"Unfulfilled / Claimed Spiritual","source_url":"https://en.wikipedia.org/wiki/Emanuel_Swedenborg"},{"order":37,"predicted_date_or_era":"1806","sort_year":1806,"era":"19th Century","record_type":"Apocryphal / Hoax","region":"Europe","trigger":"Folklore / Hoax","source_or_prophet":"Mary Bateman (Leeds, England)","event_or_prediction_title":"The Prophet Hen of Leeds","category":"Apocryphal / Hoax","description":"A domestic hen in Leeds allegedly laid eggs inscribed with 'Christ is coming,' sparking panic until the owner was caught carving messages and forcing eggs back inside the bird.","status":"Exposed Hoax","source_url":"https://en.wikipedia.org/wiki/Mary_Bateman"},{"order":38,"predicted_date_or_era":"1843-1844 (Oct 22, 1844)","sort_year":1844,"era":"19th Century","record_type":"Historical Prediction","region":"North America","trigger":"Prophetic / Scriptural","source_or_prophet":"William Miller / The Millerite Movement","event_or_prediction_title":"The Great Disappointment","category":"Religious / Eschatological","description":"William Miller predicted Jesus would return between March 21, 1843 and March 21, 1844, later revising the date to October 22, 1844; its failure became known as the Great Disappointment.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Great_Disappointment"},{"order":39,"predicted_date_or_era":"May 1910","sort_year":1910,"era":"20th Century","record_type":"Historical Prediction","region":"Global / Online","trigger":"Comet / Impact","source_or_prophet":"Sensationalized Media / Halley's Comet","event_or_prediction_title":"Halley's Comet Cyanogen Panic","category":"Astrological / Astronomical","description":"Detection of cyanogen gas in Halley's Comet's tail sparked global newspaper-driven panic that Earth's atmosphere would be poisoned, fueling sales of 'anti-comet pills' and oxygen masks.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Halley%27s_Comet#1910"},{"order":40,"predicted_date_or_era":"1914 / 1915 / 1918 / 1925","sort_year":1914,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Prophetic / Scriptural","source_or_prophet":"Watch Tower Society / J.F. Rutherford","event_or_prediction_title":"Watch Tower & 1925 Patriarchs Prediction","category":"Religious / Eschatological","description":"Early Watch Tower literature targeted 1914, 1915, and 1918 for God's Kingdom, and J.F. Rutherford later predicted February 13, 1925 for the resurrection of biblical patriarchs.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Unfulfilled_Watch_Tower_Society_predictions"},{"order":41,"predicted_date_or_era":"December 17, 1919","sort_year":1919,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Planetary Alignment","source_or_prophet":"Albert F. Porta","event_or_prediction_title":"Albert Porta Planetary Alignment Sunspot Doom","category":"Astrological / Astronomical","description":"Engineer Albert Porta claimed a six-planet alignment on December 17, 1919 would tear into the sun, unleash massive sunspots and earthquakes, and destroy the world; astronomers debunked it as nonsense.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":42,"predicted_date_or_era":"December 21, 1954","sort_year":1954,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Cosmic / Extraterrestrial","source_or_prophet":"Dorothy Martin (The Seekers)","event_or_prediction_title":"The Seekers Alien Flood Prophecy","category":"Cult / New Religious Movement","description":"Chicago housewife Dorothy Martin claimed aliens warned her a catastrophic flood would destroy North America on December 21, 1954; studied by psychologists in When Prophecy Fails.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/When_Prophecy_Fails"},{"order":43,"predicted_date_or_era":"February 4, 1962","sort_year":1962,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Planetary Alignment","source_or_prophet":"Jeane Dixon & Astrologers","event_or_prediction_title":"1962 Planetary Alignment Cataclysm","category":"Astrological / Astronomical","description":"Psychic Jeane Dixon and astrologers warned that a rare planetary alignment on February 4, 1962 would trigger massive earthquakes and Earth's destruction, causing widespread prayer meetings and panic.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Jeane_Dixon"},{"order":44,"predicted_date_or_era":"August 8, 1969","sort_year":1969,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Pestilence / Social","source_or_prophet":"Charles Manson (The Manson Family)","event_or_prediction_title":"Manson 'Helter Skelter' Race War","category":"Cult / New Religious Movement","description":"Charles Manson predicted an apocalyptic race war he called 'Helter Skelter' would begin on August 8, 1969, causing societal collapse.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Helter_Skelter_(scenario)"},{"order":45,"predicted_date_or_era":"1975","sort_year":1975,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Calendar Rollover","source_or_prophet":"Jehovah's Witnesses","event_or_prediction_title":"1975 End of 6,000 Years","category":"Religious / Eschatological","description":"Jehovah's Witnesses published literature pointing to 1975 as the close of 6,000 years of human history, leading many adherents to prepare for the end.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Unfulfilled_Watch_Tower_Society_predictions"},{"order":46,"predicted_date_or_era":"1982 (Mar 10 / Jun 21)","sort_year":1982,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Planetary Alignment","source_or_prophet":"John Gribbin, Stephen Plagemann & Pat Robertson","event_or_prediction_title":"The Jupiter Effect & Pat Robertson 1982","category":"Astrological / Religious","description":"The Jupiter Effect (1974) theorized a March 10, 1982 planetary alignment would trigger catastrophic earthquakes; televangelist Pat Robertson also stated on air in 1982 that the world would end that year.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/The_Jupiter_Effect"},{"order":47,"predicted_date_or_era":"August 16-17, 1987","sort_year":1987,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Planetary Alignment","source_or_prophet":"José Argüelles","event_or_prediction_title":"The 1987 Harmonic Convergence","category":"Astrological / New Age","description":"New Age author José Argüelles claimed a planetary alignment on August 16-17, 1987 would trigger a global awakening or Armageddon countdown unless 144,000 people meditated at sacred sites.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Harmonic_Convergence"},{"order":48,"predicted_date_or_era":"September 11-13, 1988","sort_year":1988,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Numerology","source_or_prophet":"Edgar C. Whisenant","event_or_prediction_title":"88 Reasons Why the Rapture Could Be in 1988","category":"Religious / Eschatological","description":"Former NASA engineer Edgar C. Whisenant sold millions of copies of a booklet narrowing the Rapture window to September 11-13, 1988.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Edgar_C._Whisenant"},{"order":49,"predicted_date_or_era":"September 6, 1994","sort_year":1994,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Numerology","source_or_prophet":"Harold Camping","event_or_prediction_title":"Harold Camping 1994 Prediction","category":"Religious / Eschatological","description":"Family Radio founder Harold Camping predicted Christ would return around September 6, 1994, before later revising his calculations to 2011.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Harold_Camping"},{"order":50,"predicted_date_or_era":"December 17, 1996","sort_year":1996,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Cosmic / Extraterrestrial","source_or_prophet":"Sheldan Nidle","event_or_prediction_title":"1996 Spaceship Arrival Apocalypse","category":"Cult / New Religious Movement","description":"Californian psychic Sheldan Nidle predicted the world would end on December 17, 1996 with the arrival of millions of spaceships.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":51,"predicted_date_or_era":"March 26, 1997","sort_year":1997,"era":"20th Century","record_type":"Historical Prediction","region":"North America","trigger":"Comet / Impact","source_or_prophet":"Marshall Applewhite (Heaven's Gate)","event_or_prediction_title":"Heaven's Gate Comet Hale-Bopp Evacuation","category":"Cult / New Religious Movement","description":"Heaven's Gate leader Marshall Applewhite orchestrated a mass suicide on March 26, 1997, believing a spacecraft trailing Comet Hale-Bopp would evacuate followers' souls before Earth was recycled.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Heaven%27s_Gate_(religious_group)"},{"order":52,"predicted_date_or_era":"March 31, 1998","sort_year":1998,"era":"20th Century","record_type":"Historical Prediction","region":"East Asia","trigger":"Cosmic / Extraterrestrial","source_or_prophet":"Hon-Ming Chen (Chen Tao / True Way)","event_or_prediction_title":"Chen Tao Flying Saucers on Channel 18","category":"Cult / New Religious Movement","description":"Taiwanese movement leader Hon-Ming Chen predicted God would appear on TV channel 18 at 10:00 AM and descend in flying saucers in Garland, Texas on March 31, 1998.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Chen_Tao_(UFO_religion)"},{"order":53,"predicted_date_or_era":"July & September 11, 1999","sort_year":1999,"era":"20th Century","record_type":"Historical Prediction","region":"Europe","trigger":"Celestial / Eclipse","source_or_prophet":"Nostradamus Interpreters & Philip Berg","event_or_prediction_title":"1999 King of Terror & Fireball","category":"Astrological / Religious","description":"Popular interpretations of a Nostradamus quatrain warned a 'Great King of Terror' would come from the sky in July 1999; Philip Berg also predicted a destructive ball of fire on September 11, 1999.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Nostradamus"},{"order":54,"predicted_date_or_era":"January 1, 2000","sort_year":2000,"era":"21st Century","record_type":"Historical Prediction","region":"Global / Online","trigger":"Tech / Physics","source_or_prophet":"Tech & Millennial Doomsdayers","event_or_prediction_title":"Y2K Millennial Computer Bug","category":"Technological / Secular","description":"Widespread fears that un-updated computer systems rolling over to 2000 would crash power grids, banking, and defense infrastructure, triggering global collapse.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Year_2000_problem"},{"order":55,"predicted_date_or_era":"May 2003","sort_year":2003,"era":"21st Century","record_type":"Historical Prediction","region":"Global / Online","trigger":"Cosmic / Extraterrestrial","source_or_prophet":"Nancy Lieder (ZetaTalk)","event_or_prediction_title":"2003 Nibiru Cataclysm Pole Shift","category":"Numerological / Internet","description":"ZetaTalk founder Nancy Lieder claimed Zeta Reticulan aliens warned that rogue planet Nibiru would pass Earth in May 2003, causing a catastrophic pole shift; the myth was later recycled for 2012.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Nibiru_cataclysm"},{"order":56,"predicted_date_or_era":"2008","sort_year":2008,"era":"21st Century","record_type":"Historical Prediction","region":"Global / Online","trigger":"Tech / Physics","source_or_prophet":"LHC Conspiracy Theorists","event_or_prediction_title":"Large Hadron Collider Black Hole Scare","category":"Technological / Secular","description":"Internet conspiracy theorists claimed activating CERN's Large Hadron Collider in 2008 would generate a micro-black hole that would swallow Earth.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Safety_of_high-energy_particle_collision_experiments"},{"order":57,"predicted_date_or_era":"May 21 & October 21, 2011","sort_year":2011,"era":"21st Century","record_type":"Historical Prediction","region":"North America","trigger":"Numerology","source_or_prophet":"Harold Camping","event_or_prediction_title":"Harold Camping 2011 Rapture & Judgment Day","category":"Religious / Eschatological","description":"Harold Camping predicted the Rapture and catastrophic earthquakes on May 21, 2011, followed by the universe's destruction on October 21, 2011, backed by global billboard campaigns.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/2011_end_times_prediction"},{"order":58,"predicted_date_or_era":"December 21, 2012","sort_year":2012,"era":"21st Century","record_type":"Historical Prediction","region":"Mesoamerica","trigger":"Calendar Rollover","source_or_prophet":"2012 Phenomenon / Nibiru Proponents","event_or_prediction_title":"Mayan Long Count Calendar 2012 Doomsday","category":"Astrological / Astronomical","description":"Viral misinterpretation of the Mayan Long Count calendar completing its 13th Baktun, combined with claims of galactic alignment or collision with mythical Planet Nibiru.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/2012_phenomenon"},{"order":59,"predicted_date_or_era":"2014-2015 (Sept 2015)","sort_year":2015,"era":"21st Century","record_type":"Historical Prediction","region":"North America","trigger":"Celestial / Eclipse","source_or_prophet":"John Hagee & Mark Biltz","event_or_prediction_title":"Blood Moon Tetrad & Shemitah Prophecy","category":"Religious / Eschatological","description":"Ministers John Hagee and Mark Biltz claimed four total lunar eclipses on Jewish holy days in 2014-2015 signaled an apocalyptic turning point, alongside Shemitah economic collapse predictions.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/Blood_moon_prophecy"},{"order":60,"predicted_date_or_era":"September 23-24, 2017","sort_year":2017,"era":"21st Century","record_type":"Historical Prediction","region":"North America","trigger":"Numerology","source_or_prophet":"David Meade","event_or_prediction_title":"Revelation 12 Sign & Nibiru 2017","category":"Numerological / Internet","description":"Numerologist David Meade claimed an astronomical alignment matching Revelation 12 signaled the Rapture and arrival of Planet Nibiru, later adjusting his timelines into 2018.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":61,"predicted_date_or_era":"2018-2021","sort_year":2018,"era":"21st Century","record_type":"Historical Prediction","region":"North America","trigger":"Prophetic / Scriptural","source_or_prophet":"F. Kenton Beshore","event_or_prediction_title":"70-80 Year Israel Generation Window","category":"Religious / Eschatological","description":"Argued a biblical generation (70-80 years from Israel's 1948 founding) placed the Second Coming window in 2018-2028, with 2021 flagged by some as a latest Rapture deadline.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":62,"predicted_date_or_era":"June 2020","sort_year":2020,"era":"21st Century","record_type":"Apocryphal / Hoax","region":"Global / Online","trigger":"Folklore / Hoax","source_or_prophet":"Jeane Dixon & Viral Calendar Rumors","event_or_prediction_title":"Jeane Dixon 2020 & Mayan Shift Hoax","category":"Numerological / Internet","description":"Psychic Jeane Dixon had previously predicted Armageddon for 2020; separately, viral social media posts falsely claimed a Julian/Gregorian calendar shift moved Dec 21, 2012 to June 2020.","status":"Unfulfilled / Viral Hoax","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":63,"predicted_date_or_era":"2025 (Sept-Oct 2025)","sort_year":2025,"era":"21st Century","record_type":"Historical Prediction","region":"Global / Online","trigger":"Numerology","source_or_prophet":"Independent Ministries & Social Media Forecasters","event_or_prediction_title":"2025 Viral Rapture Predictions","category":"Numerological / Internet","description":"Independent Christian eschatologists, numerologists, and viral TikTok/YouTube creators forecasted Rapture or planetary transformation dates in 2025, particularly around September-October 2025.","status":"Unfulfilled","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":64,"predicted_date_or_era":"2026","sort_year":2026,"era":"21st Century","record_type":"Historical Prediction","region":"Global / Online","trigger":"Numerology","source_or_prophet":"Fringe Christian Eschatologists & Numerologists","event_or_prediction_title":"2,000-Year Crucifixion/Ministry Window","category":"Religious / Eschatological","description":"Some fringe eschatologists and numerological calculators pointed to ~2026 (roughly 2,000 years after ~26 CE) as a potential window for the Rapture or end-times.","status":"Unfulfilled / Ongoing","source_url":"https://en.wikipedia.org/wiki/List_of_dates_predicted_for_apocalyptic_events"},{"order":65,"predicted_date_or_era":"2060","sort_year":2060,"era":"Far Future (2027+)","record_type":"Historical Prediction","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Isaac Newton","event_or_prediction_title":"Isaac Newton 2060 Prophetic Lower Bound","category":"Religious / Eschatological","description":"In a 1704 manuscript (Yahuda MS 7.3g), physicist Isaac Newton interpreted Daniel's 1,260-day prophecy from the 800 CE rise of papal power to argue the end of the age would not arrive before 2060—explicitly aiming to curb earlier date-setting.","status":"Future / Pending","source_url":"https://en.wikipedia.org/wiki/Isaac_Newton%27s_occult_studies"},{"order":66,"predicted_date_or_era":"2240 CE (Hebrew Year 6000)","sort_year":2240,"era":"Far Future (2027+)","record_type":"Literary / Mythic","region":"Mesopotamia","trigger":"Calendar Rollover","source_or_prophet":"Babylonian Talmud (Sanhedrin 97a)","event_or_prediction_title":"Talmudic Year 6000 Cosmic Millennium","category":"Religious / Eschatological","description":"Classical rabbinic tradition in Tractate Sanhedrin 97a states the world endures for 6,000 years before a seventh millennium of cosmic desolation and renewal, corresponding to 2239–2240 CE in the traditional Hebrew calendar.","status":"Future / Pending","source_url":"https://en.wikipedia.org/wiki/Year_6000"},{"order":67,"predicted_date_or_era":"3797","sort_year":3797,"era":"Far Future (2027+)","record_type":"Literary / Mythic","region":"Europe","trigger":"Prophetic / Scriptural","source_or_prophet":"Nostradamus (Les Prophéties Preface)","event_or_prediction_title":"Nostradamus 3797 End-of-Prophecy Horizon","category":"Religious / Eschatological","description":"In his 1555 preface to Les Prophéties addressed to his son César, French seer Michel de Nostredame wrote that his astrological and prophetic quatrains spanned from his time until the year 3797.","status":"Future / Pending","source_url":"https://en.wikipedia.org/wiki/Les_Proph%C3%A9ties"}];
+
+    const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+    const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const PRESENT_HORIZON_YEAR = 2026;
+    const CENTURY_BUCKETS = [
+      { id: "BCE", label: "BCE (< 1 CE)", match: y => y < 1 },
+      { id: "1-500", label: "1st–5th c. CE", match: y => y >= 1 && y <= 500 },
+      { id: "501-1500", label: "6th–15th c. CE", match: y => y >= 501 && y <= 1500 },
+      { id: "1501-1800", label: "16th–18th c. CE", match: y => y >= 1501 && y <= 1800 },
+      { id: "1801-1900", label: "19th c. CE", match: y => y >= 1801 && y <= 1900 },
+      { id: "1901-2000", label: "20th c. CE", match: y => y >= 1901 && y <= 2000 },
+      { id: "2001-2026", label: "21st c. (2001–2026)", match: y => y >= 2001 && y <= PRESENT_HORIZON_YEAR },
+      { id: "2027+", label: "Far Future (2027+)", match: y => y > PRESENT_HORIZON_YEAR }
+    ];
+
+    let allRows = [...INITIAL_DATA];
+    let filteredRows = [...allRows];
+    let state = {
+      search: "",
+      era: "ALL",
+      category: "ALL",
+      region: "ALL",
+      trigger: "ALL",
+      centuryBucket: "ALL",
+      recordType: "ALL",
+      includeFarFuture: false,
+      scrubberMode: "rank",
+      breakdownDim: "category",
+      chartsVisible: true,
+      sortAsc: true,
+      view: "vertical",
+      modalIndex: -1,
+      openOrder: null
+    };
+
+    const el = {
+      heroSpanChip: document.getElementById("heroSpanChip"),
+      dataSourceChip: document.getElementById("dataSourceChip"),
+      quizBtn: document.getElementById("quizBtn"),
+      statsGrid: document.getElementById("statsGrid"),
+      scrubberModeSwitch: document.getElementById("scrubberModeSwitch"),
+      scrubberTrack: document.getElementById("scrubberTrack"),
+      scrubberTooltip: document.getElementById("scrubberTooltip"),
+      scrubberTicks: document.getElementById("scrubberTicks"),
+      proportionBar: document.getElementById("proportionBar"),
+      eraJumpBar: document.getElementById("eraJumpBar"),
+      toggleChartsBtn: document.getElementById("toggleChartsBtn"),
+      analyticsGrid: document.getElementById("analyticsGrid"),
+      centuryChart: document.getElementById("centuryChart"),
+      dimensionChart: document.getElementById("dimensionChart"),
+      breakdownDimensionSwitch: document.getElementById("breakdownDimensionSwitch"),
+      searchInput: document.getElementById("searchInput"),
+      eraSelect: document.getElementById("eraSelect"),
+      categorySelect: document.getElementById("categorySelect"),
+      regionSelect: document.getElementById("regionSelect"),
+      triggerSelect: document.getElementById("triggerSelect"),
+      farFutureToggle: document.getElementById("farFutureToggle"),
+      sortBtn: document.getElementById("sortBtn"),
+      typePills: document.getElementById("typePills"),
+      resultsCount: document.getElementById("resultsCount"),
+      resetBtn: document.getElementById("resetBtn"),
+      timelineRoot: document.getElementById("timelineRoot"),
+      csvInput: document.getElementById("csvInput"),
+      exportBtn: document.getElementById("exportBtn"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalClose: document.getElementById("modalClose"),
+      modalTags: document.getElementById("modalTags"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalSource: document.getElementById("modalSource"),
+      modalDate: document.getElementById("modalDate"),
+      modalEra: document.getElementById("modalEra"),
+      modalRegion: document.getElementById("modalRegion"),
+      modalTrigger: document.getElementById("modalTrigger"),
+      modalStatus: document.getElementById("modalStatus"),
+      modalDesc: document.getElementById("modalDesc"),
+      prevModalBtn: document.getElementById("prevModalBtn"),
+      nextModalBtn: document.getElementById("nextModalBtn"),
+      modalSourceLink: document.getElementById("modalSourceLink"),
+      copyLinkBtn: document.getElementById("copyLinkBtn"),
+      copyModalBtn: document.getElementById("copyModalBtn"),
+      quizModalBackdrop: document.getElementById("quizModalBackdrop"),
+      quizClose: document.getElementById("quizClose"),
+      quizMeta: document.getElementById("quizMeta"),
+      quizBody: document.getElementById("quizBody"),
+      themeToggleBtn: document.getElementById("themeToggleBtn"),
+      backTopBtn: document.getElementById("backTopBtn"),
+      scrollProgress: document.getElementById("scrollProgress"),
+      ambientCanvas: document.getElementById("ambientCanvas")
+    };
+
+    function updateThemeButton() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      el.themeToggleBtn.innerHTML = current === "dark"
+        ? SUN_SVG + "<span>Light Mode</span>"
+        : MOON_SVG + "<span>Dark Mode</span>";
+    }
+
+    el.themeToggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("doomsday-timeline-theme", next); } catch (e) {}
+      updateThemeButton();
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function slugify(str) {
+      return String(str).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    }
+
+    function formatYear(y) {
+      if (y < 0) return `${Math.abs(y)} BCE`;
+      return `${y} CE`;
+    }
+
+    function isSafeHttpUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getCenturyBucketId(sortYear) {
+      const found = CENTURY_BUCKETS.find(b => b.match(sortYear));
+      return found ? found.id : "2001-2026";
+    }
+
+    function getActiveUniverse() {
+      return state.includeFarFuture
+        ? allRows
+        : allRows.filter(r => r.sort_year <= PRESENT_HORIZON_YEAR);
+    }
+
+    function typeMeta(recordType) {
+      if (recordType === "Apocryphal / Hoax") {
+        return { cardClass: "type-myth", tagClass: "tag-myth", color: "var(--myth)", textColor: "var(--myth-text)" };
+      }
+      if (recordType === "Literary / Mythic") {
+        return { cardClass: "type-literary", tagClass: "tag-lit", color: "var(--literary)", textColor: "var(--lit-text)" };
+      }
+      return { cardClass: "type-hist", tagClass: "tag-hist", color: "var(--accent)", textColor: "var(--hist-text)" };
+    }
+
+    function setRecordType(type) {
+      state.recordType = type;
+      el.typePills.querySelectorAll(".pill").forEach(p => {
+        p.classList.remove("active", "active-myth", "active-literary");
+        if (p.dataset.type === type) {
+          if (type === "Apocryphal / Hoax") p.classList.add("active-myth");
+          else if (type === "Literary / Mythic") p.classList.add("active-literary");
+          else p.classList.add("active");
+        }
+      });
+      applyFilters();
+    }
+
+    function updateFarFutureButton() {
+      const farCount = allRows.filter(r => r.sort_year > PRESENT_HORIZON_YEAR).length;
+      el.farFutureToggle.classList.toggle("active", state.includeFarFuture);
+      el.farFutureToggle.setAttribute("aria-pressed", String(state.includeFarFuture));
+      el.farFutureToggle.textContent = farCount > 0
+        ? `Far Future 2027+ (${farCount})`
+        : "Far Future 2027+";
+      el.farFutureToggle.classList.toggle("hidden", farCount === 0);
+    }
+
+    function populateDropdowns() {
+      const eras = [...new Set(allRows.map(r => r.era).filter(Boolean))];
+      const cats = [...new Set(allRows.map(r => r.category).filter(Boolean))].sort();
+      const regs = [...new Set(allRows.map(r => r.region).filter(Boolean))].sort();
+      const trigs = [...new Set(allRows.map(r => r.trigger).filter(Boolean))].sort();
+
+      el.eraSelect.innerHTML = '<option value="ALL">All Eras</option>' +
+        eras.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join("");
+      el.categorySelect.innerHTML = '<option value="ALL">All Categories</option>' +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      el.regionSelect.innerHTML = '<option value="ALL">All Regions</option>' +
+        regs.map(reg => `<option value="${escapeHtml(reg)}">${escapeHtml(reg)}</option>`).join("");
+      el.triggerSelect.innerHTML = '<option value="ALL">All Triggers</option>' +
+        trigs.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+
+      el.eraSelect.value = eras.includes(state.era) ? state.era : "ALL";
+      el.categorySelect.value = cats.includes(state.category) ? state.category : "ALL";
+      el.regionSelect.value = regs.includes(state.region) ? state.region : "ALL";
+      el.triggerSelect.value = trigs.includes(state.trigger) ? state.trigger : "ALL";
+      updateFarFutureButton();
+    }
+
+    function renderStats() {
+      const universe = getActiveUniverse();
+      const total = universe.length;
+      const hist = universe.filter(r => r.record_type === "Historical Prediction").length;
+      const lit = universe.filter(r => r.record_type === "Literary / Mythic").length;
+      const myths = universe.filter(r => r.record_type === "Apocryphal / Hoax").length;
+      const minY = total ? Math.min(...universe.map(r => r.sort_year)) : 0;
+      const maxY = total ? Math.max(...universe.map(r => r.sort_year)) : 0;
+      const span = maxY - minY;
+      el.heroSpanChip.textContent = total ? `${formatYear(minY)} – ${formatYear(maxY)}` : "Timeline";
+
+      el.statsGrid.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Total Timeline Entries</div>
+          <div class="stat-value" data-count="${total}">0</div>
+          <div class="stat-sub">Span: ${span.toLocaleString()} years</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Historical Predictions</div>
+          <div class="stat-value" data-count="${hist}" style="color: var(--hist-text);">0</div>
+          <div class="stat-sub">Dated claims &amp; omens</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Apocryphal / Hoaxes</div>
+          <div class="stat-value" data-count="${myths}" style="color: var(--myth-text);">0</div>
+          <div class="stat-sub">Debunked myths &amp; hoaxes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Literary / Mythic</div>
+          <div class="stat-value" data-count="${lit}" style="color: var(--lit-text);">0</div>
+          <div class="stat-sub">World eschatologies &amp; flood texts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Fulfilled Endings</div>
+          <div class="stat-value">0</div>
+          <div class="stat-sub">100% survival rate so far</div>
+        </div>
+      `;
+
+      animateCounters();
+
+      const pctH = total ? (hist / total * 100).toFixed(2) : 0;
+      const pctL = total ? (lit / total * 100).toFixed(2) : 0;
+      const pctM = total ? (myths / total * 100).toFixed(2) : 0;
+      el.proportionBar.innerHTML = `
+        <div class="prop-seg" data-filter-type="Historical Prediction" style="width:${pctH}%; background:var(--accent);" title="Historical Predictions: ${hist} (${Math.round(pctH)}%)"></div>
+        <div class="prop-seg" data-filter-type="Literary / Mythic" style="width:${pctL}%; background:var(--literary);" title="Literary / Mythic: ${lit} (${Math.round(pctL)}%)"></div>
+        <div class="prop-seg" data-filter-type="Apocryphal / Hoax" style="width:${pctM}%; background:var(--myth);" title="Apocryphal / Hoaxes: ${myths} (${Math.round(pctM)}%)"></div>
+      `;
+      el.proportionBar.querySelectorAll(".prop-seg").forEach(seg => {
+        seg.addEventListener("click", () => {
+          const t = seg.dataset.filterType;
+          setRecordType(state.recordType === t ? "ALL" : t);
+        });
+      });
+    }
+
+    function renderCharts() {
+      const universe = getActiveUniverse();
+
+      // 1. Period / Century Breakdown
+      const bucketCounts = CENTURY_BUCKETS
+        .map(b => ({
+          id: b.id,
+          label: b.label,
+          count: universe.filter(r => b.match(r.sort_year)).length
+        }))
+        .filter(b => b.count > 0 || state.centuryBucket === b.id);
+
+      const maxBucket = Math.max(1, ...bucketCounts.map(b => b.count));
+      el.centuryChart.innerHTML = bucketCounts.map(b => {
+        const pct = Math.round((b.count / maxBucket) * 100);
+        const active = state.centuryBucket === b.id ? "active" : "";
+        return `
+          <button type="button" class="bar-row ${active}" data-bucket="${escapeHtml(b.id)}">
+            <span class="bar-label" title="${escapeHtml(b.label)}">${escapeHtml(b.label)}</span>
+            <span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span>
+            <span class="bar-count">${b.count}</span>
+          </button>
+        `;
+      }).join("");
+
+      el.centuryChart.querySelectorAll("[data-bucket]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.bucket;
+          state.centuryBucket = state.centuryBucket === id ? "ALL" : id;
+          applyFilters();
+        });
+      });
+
+      // 2. Category / Trigger / Region Breakdown
+      const dim = state.breakdownDim;
+      const countsMap = new Map();
+      universe.forEach(r => {
+        const key = r[dim] || "Unspecified";
+        countsMap.set(key, (countsMap.get(key) || 0) + 1);
+      });
+      const sortedEntries = [...countsMap.entries()].sort((a, b) => b[1] - a[1]);
+      const maxDim = Math.max(1, ...sortedEntries.map(e => e[1]));
+
+      el.dimensionChart.innerHTML = sortedEntries.map(([label, count]) => {
+        const pct = Math.round((count / maxDim) * 100);
+        const isActive = state[dim] === label ? "active" : "";
+        return `
+          <button type="button" class="bar-row ${isActive}" data-dim-val="${escapeHtml(label)}">
+            <span class="bar-label" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
+            <span class="bar-track"><span class="bar-fill" style="width:${pct}%"></span></span>
+            <span class="bar-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      el.dimensionChart.querySelectorAll("[data-dim-val]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.dimVal;
+          state[dim] = state[dim] === val ? "ALL" : val;
+          if (dim === "category") el.categorySelect.value = state.category;
+          if (dim === "region") el.regionSelect.value = state.region;
+          if (dim === "trigger") el.triggerSelect.value = state.trigger;
+          applyFilters();
+        });
+      });
+    }
+
+    function renderEraJumpBar() {
+      const counts = new Map();
+      filteredRows.forEach(r => counts.set(r.era, (counts.get(r.era) || 0) + 1));
+      if (counts.size === 0) {
+        el.eraJumpBar.innerHTML = "";
+        return;
+      }
+      let html = '<span class="era-jump-label">Jump to Era:</span>';
+      counts.forEach((cnt, era) => {
+        html += `<button type="button" class="era-chip" data-jump-era="${escapeHtml(era)}">${escapeHtml(era)} (${cnt})</button>`;
+      });
+      el.eraJumpBar.innerHTML = html;
+      el.eraJumpBar.querySelectorAll(".era-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const era = btn.dataset.jumpEra;
+          if (state.view === "vertical") {
+            const target = document.getElementById("era-" + slugify(era));
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            const idx = filteredRows.findIndex(r => r.era === era);
+            if (idx >= 0) {
+              const card = document.querySelector(`[data-idx="${idx}"]`);
+              if (card) card.scrollIntoView({ behavior: "smooth", inline: "center", block: "center" });
+            }
+          }
+        });
+      });
+    }
+
+    function syncUrlState() {
+      try {
+        const params = new URLSearchParams();
+        if (state.search.trim()) params.set("q", state.search.trim());
+        if (state.era !== "ALL") params.set("era", state.era);
+        if (state.category !== "ALL") params.set("cat", state.category);
+        if (state.region !== "ALL") params.set("reg", state.region);
+        if (state.trigger !== "ALL") params.set("trig", state.trigger);
+        if (state.centuryBucket !== "ALL") params.set("bucket", state.centuryBucket);
+        if (state.recordType !== "ALL") params.set("type", state.recordType);
+        if (state.includeFarFuture) params.set("future", "1");
+        if (state.scrubberMode !== "rank") params.set("scrubber", state.scrubberMode);
+        if (!state.sortAsc) params.set("sort", "desc");
+        if (state.view !== "vertical") params.set("view", state.view);
+        if (state.openOrder != null) params.set("entry", String(state.openOrder));
+
+        const qs = params.toString();
+        const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, "", nextUrl);
+      } catch (e) {}
+    }
+
+    function readUrlState() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("q")) state.search = params.get("q");
+        if (params.get("era")) state.era = params.get("era");
+        if (params.get("cat")) state.category = params.get("cat");
+        if (params.get("reg")) state.region = params.get("reg");
+        if (params.get("trig")) state.trigger = params.get("trig");
+        if (params.get("bucket")) state.centuryBucket = params.get("bucket");
+        if (params.get("type")) state.recordType = params.get("type");
+        if (params.get("future") === "1") state.includeFarFuture = true;
+        if (["rank", "linear", "log"].includes(params.get("scrubber"))) {
+          state.scrubberMode = params.get("scrubber");
+        }
+        if (params.get("sort") === "desc") state.sortAsc = false;
+        if (["vertical", "horizontal", "table"].includes(params.get("view"))) {
+          state.view = params.get("view");
+        }
+        const entryParam = params.get("entry");
+        if (entryParam && /^\d+$/.test(entryParam)) {
+          state.openOrder = Number(entryParam);
+          const matchRow = allRows.find(r => r.order === state.openOrder);
+          if (matchRow && matchRow.sort_year > PRESENT_HORIZON_YEAR) {
+            state.includeFarFuture = true;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function syncControlElementsFromState() {
+      el.searchInput.value = state.search;
+      el.sortBtn.textContent = state.sortAsc ? "Sort: Oldest → Newest" : "Sort: Newest → Oldest";
+      el.typePills.querySelectorAll(".pill").forEach(p => {
+        p.classList.remove("active", "active-myth", "active-literary");
+        if (p.dataset.type === state.recordType) {
+          if (state.recordType === "Apocryphal / Hoax") p.classList.add("active-myth");
+          else if (state.recordType === "Literary / Mythic") p.classList.add("active-literary");
+          else p.classList.add("active");
+        }
+      });
+      document.querySelectorAll(".view-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === state.view);
+      });
+      el.scrubberModeSwitch.querySelectorAll(".seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === state.scrubberMode);
+      });
+      populateDropdowns();
+    }
+
+    function applyFilters() {
+      const q = state.search.trim().toLowerCase();
+      const universe = getActiveUniverse();
+
+      filteredRows = universe.filter(r => {
+        if (state.era !== "ALL" && r.era !== state.era) return false;
+        if (state.category !== "ALL" && r.category !== state.category) return false;
+        if (state.region !== "ALL" && r.region !== state.region) return false;
+        if (state.trigger !== "ALL" && r.trigger !== state.trigger) return false;
+        if (state.centuryBucket !== "ALL" && getCenturyBucketId(r.sort_year) !== state.centuryBucket) return false;
+        if (state.recordType !== "ALL" && r.record_type !== state.recordType) return false;
+        if (q) {
+          const hay = [
+            r.predicted_date_or_era,
+            r.era,
+            r.record_type,
+            r.region,
+            r.trigger,
+            r.source_or_prophet,
+            r.event_or_prediction_title,
+            r.category,
+            r.description,
+            r.status
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filteredRows.sort((a, b) => state.sortAsc ? a.order - b.order : b.order - a.order);
+
+      const isFiltered = state.search || state.era !== "ALL" || state.category !== "ALL" ||
+        state.region !== "ALL" || state.trigger !== "ALL" || state.centuryBucket !== "ALL" ||
+        state.recordType !== "ALL";
+      el.resetBtn.classList.toggle("hidden", !isFiltered);
+      el.resultsCount.textContent = `Showing ${filteredRows.length} of ${universe.length} timeline records` +
+        (!state.includeFarFuture && allRows.length > universe.length ? ` (${allRows.length - universe.length} far-future hidden)` : "");
+
+      renderCharts();
+      renderScrubber();
+      renderEraJumpBar();
+      renderTimeline();
+      syncUrlState();
+    }
+
+    function computeScrubberPct(row, idx, list, minY, maxY) {
+      if (list.length <= 1) return 50;
+      if (state.scrubberMode === "linear" && maxY > minY) {
+        return 2 + ((row.sort_year - minY) / (maxY - minY)) * 96;
+      }
+      if (state.scrubberMode === "log" && maxY > minY) {
+        const norm = 1 - Math.log1p(maxY - row.sort_year) / Math.log1p(maxY - minY);
+        return 2 + norm * 96;
+      }
+      return 2 + (idx / (list.length - 1)) * 96;
+    }
+
+    function renderScrubber() {
+      const existing = el.scrubberTrack.querySelectorAll(".scrubber-node");
+      existing.forEach(n => n.remove());
+      el.scrubberTooltip.classList.remove("visible");
+
+      const list = filteredRows;
+      if (list.length === 0) {
+        el.scrubberTicks.innerHTML = "";
+        return;
+      }
+
+      const years = list.map(r => r.sort_year);
+      const minY = Math.min(...years);
+      const maxY = Math.max(...years);
+
+      list.forEach((row, idx) => {
+        const pct = computeScrubberPct(row, idx, list, minY, maxY);
+        const meta = typeMeta(row.record_type);
+        const node = document.createElement("button");
+        node.type = "button";
+        node.className = "scrubber-node";
+        node.style.left = pct + "%";
+        node.style.background = meta.color;
+        node.setAttribute("aria-label", `${row.predicted_date_or_era} — ${row.event_or_prediction_title}`);
+
+        node.addEventListener("mouseenter", () => {
+          el.scrubberTooltip.textContent = `${row.predicted_date_or_era} — ${row.event_or_prediction_title}`;
+          el.scrubberTooltip.style.left = Math.min(88, Math.max(12, pct)) + "%";
+          el.scrubberTooltip.classList.add("visible");
+        });
+        node.addEventListener("mouseleave", () => {
+          el.scrubberTooltip.classList.remove("visible");
+        });
+        node.addEventListener("click", () => {
+          const card = document.querySelector(`[data-order="${row.order}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+            card.style.boxShadow = "0 0 0 2px var(--accent)";
+            setTimeout(() => { card.style.boxShadow = ""; }, 1200);
+          } else {
+            openModal(idx);
+          }
+        });
+        el.scrubberTrack.appendChild(node);
+      });
+
+      if (state.scrubberMode === "linear") {
+        const midY = Math.round((minY + maxY) / 2);
+        el.scrubberTicks.innerHTML = `<span>${escapeHtml(formatYear(minY))}</span><span>${escapeHtml(formatYear(midY))} (Linear)</span><span>${escapeHtml(formatYear(maxY))}</span>`;
+      } else if (state.scrubberMode === "log") {
+        const logMidY = Math.round(maxY - (Math.expm1(Math.log1p(maxY - minY) * 0.5)));
+        el.scrubberTicks.innerHTML = `<span>${escapeHtml(formatYear(minY))}</span><span>${escapeHtml(formatYear(logMidY))} (Log Scale)</span><span>${escapeHtml(formatYear(maxY))}</span>`;
+      } else {
+        const first = list[0].predicted_date_or_era;
+        const mid = list[Math.floor(list.length / 2)].predicted_date_or_era;
+        const last = list[list.length - 1].predicted_date_or_era;
+        el.scrubberTicks.innerHTML = `<span>${escapeHtml(first)}</span><span>${escapeHtml(mid)}</span><span>${escapeHtml(last)}</span>`;
+      }
+    }
+
+    function renderTimeline() {
+      if (filteredRows.length === 0) {
+        el.timelineRoot.innerHTML = `<div class="empty-state">No records match your current filters. Try clearing your search or clicking "Reset Filters".</div>`;
+        return;
+      }
+
+      if (state.view === "vertical") {
+        let html = '<div class="timeline">';
+        let lastEra = null;
+        filteredRows.forEach((r, idx) => {
+          if (r.era !== lastEra) {
+            lastEra = r.era;
+            html += `<div class="era-divider" id="era-${slugify(r.era)}"><span class="era-badge">${escapeHtml(r.era)}</span><span class="era-line"></span></div>`;
+          }
+          const meta = typeMeta(r.record_type);
+          html += `
+            <div class="tl-row ${meta.cardClass}">
+              <div class="tl-gutter">
+                <div class="tl-gutter-date">${escapeHtml(r.predicted_date_or_era)}</div>
+                <div class="tl-gutter-order">#${r.order}</div>
+              </div>
+              <span class="tl-node"></span>
+              <article class="tl-card ${meta.cardClass}" data-order="${r.order}" data-idx="${idx}">
+                <div class="card-top">
+                  <span class="date-pill card-date-inline">${escapeHtml(r.predicted_date_or_era)}</span>
+                  <div class="tags">
+                    <span class="tag ${meta.tagClass}">${escapeHtml(r.record_type)}</span>
+                    <span class="tag tag-cat">${escapeHtml(r.category)}</span>
+                    ${r.region ? `<span class="tag tag-region">${escapeHtml(r.region)}</span>` : ""}
+                    ${r.trigger ? `<span class="tag tag-trigger">${escapeHtml(r.trigger)}</span>` : ""}
+                  </div>
+                </div>
+                <h3 class="card-title">${escapeHtml(r.event_or_prediction_title)}</h3>
+                <div class="card-source">${escapeHtml(r.source_or_prophet)}</div>
+                <p class="card-desc">${escapeHtml(r.description)}</p>
+                <div class="card-footer">
+                  <span>Status: ${escapeHtml(r.status)}</span>
+                  <span>Inspect details →</span>
+                </div>
+              </article>
+            </div>
+          `;
+        });
+        html += '</div>';
+        el.timelineRoot.innerHTML = html;
+      } else if (state.view === "horizontal") {
+        let html = `
+          <div class="h-toolbar">
+            <span style="font-size:12.5px; color:var(--text-muted);">Scroll horizontally or use the step buttons to move across eras</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn" id="hPrevBtn" type="button" style="padding:6px 12px;">← Scroll Left</button>
+              <button class="btn" id="hNextBtn" type="button" style="padding:6px 12px;">Scroll Right →</button>
+            </div>
+          </div>
+          <div class="h-timeline-wrap" id="hWrap"><div class="h-timeline">
+        `;
+        filteredRows.forEach((r, idx) => {
+          const meta = typeMeta(r.record_type);
+          html += `
+            <article class="h-card ${meta.cardClass}" data-order="${r.order}" data-idx="${idx}">
+              <div>
+                <div class="card-top">
+                  <span class="date-pill">${escapeHtml(r.predicted_date_or_era)}</span>
+                  <span class="tag ${meta.tagClass}">${escapeHtml(r.record_type)}</span>
+                </div>
+                <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">${escapeHtml(r.era)}${r.region ? ` · ${escapeHtml(r.region)}` : ""}</div>
+                <h3 class="card-title" style="font-size:15.5px;">${escapeHtml(r.event_or_prediction_title)}</h3>
+                <div class="card-source" style="font-size:12.5px;">${escapeHtml(r.source_or_prophet)}</div>
+                <p class="card-desc" style="font-size:13px;">${escapeHtml(r.description)}</p>
+              </div>
+              <div class="card-footer">
+                <span>${escapeHtml(r.trigger || r.status)}</span>
+                <span>#${r.order}</span>
+              </div>
+            </article>
+          `;
+        });
+        html += '</div></div>';
+        el.timelineRoot.innerHTML = html;
+
+        const hWrap = document.getElementById("hWrap");
+        document.getElementById("hPrevBtn").addEventListener("click", () => hWrap.scrollBy({ left: -660, behavior: "smooth" }));
+        document.getElementById("hNextBtn").addEventListener("click", () => hWrap.scrollBy({ left: 660, behavior: "smooth" }));
+      } else {
+        let html = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Date / Era</th>
+                  <th>Type</th>
+                  <th>Title</th>
+                  <th>Source / Prophet</th>
+                  <th>Region</th>
+                  <th>Trigger</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+        filteredRows.forEach((r, idx) => {
+          const meta = typeMeta(r.record_type);
+          html += `
+            <tr data-order="${r.order}" data-idx="${idx}">
+              <td>${r.order}</td>
+              <td style="white-space:nowrap; font-weight:700;">${escapeHtml(r.predicted_date_or_era)}</td>
+              <td><span class="tag ${meta.tagClass}">${escapeHtml(r.record_type)}</span></td>
+              <td style="font-weight:600;">${escapeHtml(r.event_or_prediction_title)}</td>
+              <td>${escapeHtml(r.source_or_prophet)}</td>
+              <td>${escapeHtml(r.region || "—")}</td>
+              <td>${escapeHtml(r.trigger || r.category)}</td>
+              <td>${escapeHtml(r.status)}</td>
+            </tr>
+          `;
+        });
+        html += '</tbody></table></div>';
+        el.timelineRoot.innerHTML = html;
+      }
+
+      el.timelineRoot.classList.remove("view-enter");
+      void el.timelineRoot.offsetWidth;
+      el.timelineRoot.classList.add("view-enter");
+
+      el.timelineRoot.querySelectorAll("[data-idx]").forEach(node => {
+        node.addEventListener("click", () => openModal(Number(node.dataset.idx)));
+      });
+
+      bindSpotlightCards();
+      observeTimelineReveal();
+    }
+
+    function animateCounters() {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.statsGrid.querySelectorAll("[data-count]").forEach(node => {
+        const target = Number(node.dataset.count) || 0;
+        if (reduced || target === 0) {
+          node.textContent = target;
+          return;
+        }
+        const start = performance.now();
+        const duration = 650;
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          node.textContent = Math.round(target * eased);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function bindSpotlightCards() {
+      document.querySelectorAll(".tl-card, .h-card, .stat-card").forEach(card => {
+        if (card.dataset.spotBound) return;
+        card.dataset.spotBound = "1";
+        card.addEventListener("pointermove", e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+        });
+      });
+    }
+
+    let revealObserver = null;
+    function observeTimelineReveal() {
+      if (revealObserver) revealObserver.disconnect();
+      const targets = el.timelineRoot.querySelectorAll(".tl-row, .era-divider");
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced || !("IntersectionObserver" in window)) {
+        targets.forEach(t => t.classList.add("in-view"));
+        return;
+      }
+      revealObserver = new IntersectionObserver((entries, obs) => {
+        let batchDelay = 0;
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.style.transitionDelay = Math.min(batchDelay, 220) + "ms";
+          entry.target.classList.add("in-view");
+          batchDelay += 35;
+          obs.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -30px 0px", threshold: 0.05 });
+
+      targets.forEach(t => revealObserver.observe(t));
+    }
+
+    function openModal(idx) {
+      if (idx < 0 || idx >= filteredRows.length) return;
+      state.modalIndex = idx;
+      const r = filteredRows[idx];
+      state.openOrder = r.order;
+      const meta = typeMeta(r.record_type);
+
+      el.modalTags.innerHTML = `
+        <span class="tag ${meta.tagClass}">${escapeHtml(r.record_type)}</span>
+        <span class="tag tag-cat">${escapeHtml(r.category)}</span>
+      `;
+      el.modalTitle.textContent = r.event_or_prediction_title;
+      el.modalSource.textContent = r.source_or_prophet;
+      el.modalSource.style.color = meta.textColor;
+      el.modalDate.textContent = `Predicted: ${r.predicted_date_or_era}`;
+      el.modalEra.textContent = `Era: ${r.era}`;
+      el.modalRegion.textContent = `Region: ${r.region || "Unspecified"}`;
+      el.modalRegion.classList.toggle("hidden", !r.region);
+      el.modalTrigger.textContent = `Trigger: ${r.trigger || "Unspecified"}`;
+      el.modalTrigger.classList.toggle("hidden", !r.trigger);
+      el.modalStatus.textContent = `Status: ${r.status}`;
+      el.modalDesc.textContent = r.description;
+      el.copyModalBtn.textContent = "Copy Summary";
+      el.copyLinkBtn.textContent = "Copy Link";
+
+      if (isSafeHttpUrl(r.source_url)) {
+        el.modalSourceLink.href = r.source_url;
+        el.modalSourceLink.classList.remove("hidden");
+      } else {
+        el.modalSourceLink.href = "#";
+        el.modalSourceLink.classList.add("hidden");
+      }
+
+      el.prevModalBtn.disabled = idx === 0;
+      el.nextModalBtn.disabled = idx === filteredRows.length - 1;
+      el.modalBackdrop.classList.add("open");
+      syncUrlState();
+    }
+
+    function closeModal() {
+      el.modalBackdrop.classList.remove("open");
+      state.openOrder = null;
+      syncUrlState();
+    }
+
+    // Fact or Hoax? Quiz Mode
+    let quizState = {
+      deck: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      answered: false
+    };
+
+    function sanitizeQuizTitle(title) {
+      return String(title)
+        .replace(/\s*&\s*Mayan Shift Hoax$/i, " & Mayan Shift")
+        .replace(/\s+(Myth|Hoax)$/i, "");
+    }
+
+    function sanitizeQuizClue(row) {
+      let text = String(row.description || "");
+      const firstSentence = text.split(/(?<=\.)\s+/)[0] || text;
+      return firstSentence
+        .replace(/\s+until the owner was caught[\s\S]*$/i, ".")
+        .replace(/\bfalsely claimed\b/gi, "claimed");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      const hoaxes = shuffleArray(allRows.filter(r => r.record_type === "Apocryphal / Hoax"));
+      const historical = shuffleArray(allRows.filter(r => r.record_type === "Historical Prediction"));
+      const hoaxCount = Math.min(hoaxes.length, 4);
+      const histCount = Math.min(historical.length, 8 - hoaxCount);
+      quizState = {
+        deck: shuffleArray([...hoaxes.slice(0, hoaxCount), ...historical.slice(0, histCount)]),
+        index: 0,
+        score: 0,
+        streak: 0,
+        answered: false
+      };
+      renderQuizRound();
+      el.quizModalBackdrop.classList.add("open");
+    }
+
+    function closeQuiz() {
+      el.quizModalBackdrop.classList.remove("open");
+    }
+
+    function renderQuizRound() {
+      const total = quizState.deck.length;
+      if (total === 0) {
+        el.quizMeta.innerHTML = "";
+        el.quizBody.innerHTML = `<p style="color:var(--text-muted);">No quiz items available in the current dataset.</p>`;
+        return;
+      }
+
+      if (quizState.index >= total) {
+        const pct = Math.round((quizState.score / total) * 100);
+        el.quizMeta.innerHTML = `<span>Quiz Complete</span><span>Final Score: ${quizState.score} / ${total} (${pct}%)</span>`;
+        el.quizBody.innerHTML = `
+          <div class="quiz-prompt-card" style="text-align:center;">
+            <h3 style="margin:0 0 8px; font-size:20px;">You scored ${quizState.score} out of ${total}!</h3>
+            <p style="margin:0 0 16px; color:var(--text-muted);">
+              ${pct >= 75 ? "Sharp historical radar — you spotted the fabricated legends from genuine apocalyptic movements." : "Apocalyptic folklore is sneaky! Try another round or browse the Apocryphal / Hoax filter."}
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="quizPlayAgainBtn" type="button">Play Again</button>
+              <button class="btn" id="quizFilterHoaxesBtn" type="button">Explore Hoaxes on Timeline</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("quizPlayAgainBtn").addEventListener("click", startQuiz);
+        document.getElementById("quizFilterHoaxesBtn").addEventListener("click", () => {
+          closeQuiz();
+          setRecordType("Apocryphal / Hoax");
+        });
+        return;
+      }
+
+      const item = quizState.deck[quizState.index];
+      el.quizMeta.innerHTML = `
+        <span>Round ${quizState.index + 1} of ${total}</span>
+        <span>Score: ${quizState.score} · Streak: ${quizState.streak}</span>
+      `;
+      el.quizBody.innerHTML = `
+        <div class="quiz-prompt-card">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <span class="date-pill">${escapeHtml(item.predicted_date_or_era)}</span>
+            ${item.region ? `<span class="tag tag-region">${escapeHtml(item.region)}</span>` : ""}
+          </div>
+          <h3 style="margin:0 0 6px; font-size:18px;">${escapeHtml(sanitizeQuizTitle(item.event_or_prediction_title))}</h3>
+          <div style="font-size:13px; color:var(--hist-text); font-weight:600; margin-bottom:8px;">${escapeHtml(item.source_or_prophet)}</div>
+          <p style="margin:0; color:var(--text-muted); font-size:14px;">${escapeHtml(sanitizeQuizClue(item))}</p>
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-choice" data-guess="Historical Prediction" type="button">Genuine Historical Prediction</button>
+          <button class="quiz-choice" data-guess="Apocryphal / Hoax" type="button">Apocryphal / Debunked Hoax</button>
+        </div>
+        <div id="quizFeedbackArea"></div>
+      `;
+
+      el.quizBody.querySelectorAll("[data-guess]").forEach(btn => {
+        btn.addEventListener("click", () => handleQuizGuess(btn.dataset.guess));
+      });
+    }
+
+    function handleQuizGuess(guess) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      const item = quizState.deck[quizState.index];
+      const isCorrect = guess === item.record_type;
+      if (isCorrect) {
+        quizState.score++;
+        quizState.streak++;
+      } else {
+        quizState.streak = 0;
+      }
+
+      el.quizBody.querySelectorAll("[data-guess]").forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.guess === item.record_type) btn.classList.add("correct");
+        else if (btn.dataset.guess === guess) btn.classList.add("wrong");
+      });
+
+      const fb = document.getElementById("quizFeedbackArea");
+      const safeLink = isSafeHttpUrl(item.source_url)
+        ? `<a class="btn source-link-btn" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer" style="padding:6px 11px; font-size:12px;">Read Source ↗</a>`
+        : "";
+      fb.innerHTML = `
+        <div class="quiz-feedback ${isCorrect ? "correct" : "wrong"}">
+          <div style="font-weight:800; margin-bottom:6px;">
+            ${isCorrect ? "Correct!" : "Not quite!"} — Classified as <em>${escapeHtml(item.record_type)}</em> (${escapeHtml(item.status)})
+          </div>
+          <p style="margin:0 0 12px; color:var(--text-muted);">${escapeHtml(item.description)}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            ${safeLink}
+            <button class="btn btn-primary" id="quizNextBtn" type="button">${quizState.index + 1 >= quizState.deck.length ? "See Results →" : "Next Question →"}</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("quizNextBtn").addEventListener("click", () => {
+        quizState.index++;
+        quizState.answered = false;
+        renderQuizRound();
+      });
+    }
+
+    // RFC-4180 CSV parser for live fetch & user-uploaded CSV files
+    function parseCSV(text) {
+      const rows = [];
+      let cur = "";
+      let row = [];
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cur);
+            cur = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = "";
+            i++;
+          } else if (ch === "\n") {
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur);
+        rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1).filter(r => r.length >= headers.length).map((r, idx) => {
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = r[i] ?? ""; });
+        obj.order = Number(obj.order) || idx + 1;
+        obj.sort_year = Number(obj.sort_year) || 0;
+        obj.record_type = obj.record_type || "Historical Prediction";
+        obj.region = obj.region || "";
+        obj.trigger = obj.trigger || "";
+        obj.source_url = obj.source_url || "";
+        return obj;
+      });
+    }
+
+    function toCSV(rows) {
+      const cols = [
+        "order","predicted_date_or_era","sort_year","era","record_type",
+        "region","trigger","source_or_prophet","event_or_prediction_title",
+        "category","description","status","source_url"
+      ];
+      const esc = v => {
+        const s = String(v ?? "");
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      return [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\n");
+    }
+
+    async function loadLiveCsvIfHttp() {
+      if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+      try {
+        const res = await fetch("./doomsday_prophecies_timeline.csv", { cache: "no-cache" });
+        if (!res.ok) return;
+        const text = await res.text();
+        const parsed = parseCSV(text);
+        if (parsed.length === 0) return;
+
+        allRows = parsed;
+        el.dataSourceChip.textContent = "Live CSV";
+        const targetOrder = state.openOrder;
+        if (targetOrder != null) {
+          const matchRow = allRows.find(r => r.order === targetOrder);
+          if (matchRow && matchRow.sort_year > PRESENT_HORIZON_YEAR) {
+            state.includeFarFuture = true;
+          }
+        }
+        syncControlElementsFromState();
+        renderStats();
+        applyFilters();
+        if (targetOrder != null && !el.modalBackdrop.classList.contains("open")) {
+          const idx = filteredRows.findIndex(r => r.order === targetOrder);
+          if (idx >= 0) openModal(idx);
+        }
+      } catch (e) {
+        // Offline / network unavailable: seamlessly keep embedded INITIAL_DATA
+      }
+    }
+
+    // Event bindings
+    el.searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      applyFilters();
+    });
+
+    el.eraSelect.addEventListener("change", e => {
+      state.era = e.target.value;
+      applyFilters();
+    });
+
+    el.categorySelect.addEventListener("change", e => {
+      state.category = e.target.value;
+      applyFilters();
+    });
+
+    el.regionSelect.addEventListener("change", e => {
+      state.region = e.target.value;
+      applyFilters();
+    });
+
+    el.triggerSelect.addEventListener("change", e => {
+      state.trigger = e.target.value;
+      applyFilters();
+    });
+
+    el.farFutureToggle.addEventListener("click", () => {
+      state.includeFarFuture = !state.includeFarFuture;
+      if (!state.includeFarFuture && state.centuryBucket === "2027+") {
+        state.centuryBucket = "ALL";
+      }
+      updateFarFutureButton();
+      renderStats();
+      applyFilters();
+    });
+
+    el.sortBtn.addEventListener("click", () => {
+      state.sortAsc = !state.sortAsc;
+      el.sortBtn.textContent = state.sortAsc ? "Sort: Oldest → Newest" : "Sort: Newest → Oldest";
+      applyFilters();
+    });
+
+    el.typePills.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => setRecordType(btn.dataset.type));
+    });
+
+    el.scrubberModeSwitch.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.scrubberMode = btn.dataset.mode;
+        el.scrubberModeSwitch.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderScrubber();
+        syncUrlState();
+      });
+    });
+
+    el.breakdownDimensionSwitch.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.breakdownDim = btn.dataset.dim;
+        el.breakdownDimensionSwitch.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCharts();
+      });
+    });
+
+    el.toggleChartsBtn.addEventListener("click", () => {
+      state.chartsVisible = !state.chartsVisible;
+      el.analyticsGrid.classList.toggle("hidden", !state.chartsVisible);
+      el.toggleChartsBtn.textContent = state.chartsVisible ? "Hide Charts" : "Show Charts";
+    });
+
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTimeline();
+        syncUrlState();
+      });
+    });
+
+    el.resetBtn.addEventListener("click", () => {
+      state.search = "";
+      state.era = "ALL";
+      state.category = "ALL";
+      state.region = "ALL";
+      state.trigger = "ALL";
+      state.centuryBucket = "ALL";
+      el.searchInput.value = "";
+      el.eraSelect.value = "ALL";
+      el.categorySelect.value = "ALL";
+      el.regionSelect.value = "ALL";
+      el.triggerSelect.value = "ALL";
+      setRecordType("ALL");
+    });
+
+    el.csvInput.addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      const parsed = parseCSV(text);
+      if (parsed.length > 0) {
+        allRows = parsed;
+        el.dataSourceChip.textContent = `Custom CSV (${file.name})`;
+        state.openOrder = null;
+        populateDropdowns();
+        renderStats();
+        applyFilters();
+      }
+    });
+
+    el.exportBtn.addEventListener("click", () => {
+      const blob = new Blob([toCSV(filteredRows)], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "doomsday_prophecies_filtered.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    el.modalClose.addEventListener("click", closeModal);
+    el.modalBackdrop.addEventListener("click", e => {
+      if (e.target === el.modalBackdrop) closeModal();
+    });
+    el.prevModalBtn.addEventListener("click", () => openModal(state.modalIndex - 1));
+    el.nextModalBtn.addEventListener("click", () => openModal(state.modalIndex + 1));
+    el.copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        el.copyLinkBtn.textContent = "Link Copied!";
+        setTimeout(() => { el.copyLinkBtn.textContent = "Copy Link"; }, 1400);
+      } catch (e) {}
+    });
+    el.copyModalBtn.addEventListener("click", async () => {
+      const r = filteredRows[state.modalIndex];
+      if (!r) return;
+      const summary = `[${r.predicted_date_or_era}] ${r.event_or_prediction_title} (${r.source_or_prophet}) — ${r.description} [${r.record_type} | ${r.status}]`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        el.copyModalBtn.textContent = "Copied!";
+        setTimeout(() => { el.copyModalBtn.textContent = "Copy Summary"; }, 1400);
+      } catch (e) {}
+    });
+
+    el.quizBtn.addEventListener("click", startQuiz);
+    el.quizClose.addEventListener("click", closeQuiz);
+    el.quizModalBackdrop.addEventListener("click", e => {
+      if (e.target === el.quizModalBackdrop) closeQuiz();
+    });
+
+    window.addEventListener("scroll", () => {
+      el.backTopBtn.classList.toggle("visible", window.scrollY > 420);
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      el.scrollProgress.style.width = pct + "%";
+    }, { passive: true });
+    el.backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Ambient celestial dust / constellation canvas
+    (function initAmbientCanvas() {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = el.ambientCanvas;
+      if (reduced || !canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let w = 0, h = 0;
+      const mouse = { x: -9999, y: -9999 };
+      const count = 48;
+      const particles = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", e => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }, { passive: true });
+
+      const paletteDark = ["rgba(245, 158, 11, 0.55)", "rgba(45, 212, 191, 0.45)", "rgba(244, 63, 94, 0.42)", "rgba(226, 232, 240, 0.35)"];
+      const paletteLight = ["rgba(217, 119, 6, 0.35)", "rgba(13, 148, 136, 0.30)", "rgba(225, 29, 72, 0.25)", "rgba(100, 116, 139, 0.28)"];
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: 1.2 + Math.random() * 1.8,
+          ci: i % 4
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        const colors = isLight ? paletteLight : paletteDark;
+        const lineColor = isLight ? "rgba(100, 116, 139, 0.11)" : "rgba(148, 163, 184, 0.11)";
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          if (p.y < -10) p.y = h + 10;
+          if (p.y > h + 10) p.y = -10;
+
+          const dxm = mouse.x - p.x;
+          const dym = mouse.y - p.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM > 0 && distM < 140) {
+            p.x -= (dxm / distM) * 0.18;
+            p.y -= (dym / distM) * 0.18;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = colors[p.ci];
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 115) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = (1 - d / 115) * 0.9;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && el.quizModalBackdrop.classList.contains("open")) {
+        closeQuiz();
+        return;
+      }
+      if (e.key === "/" && document.activeElement !== el.searchInput &&
+          !el.modalBackdrop.classList.contains("open") &&
+          !el.quizModalBackdrop.classList.contains("open")) {
+        e.preventDefault();
+        el.searchInput.focus();
+        return;
+      }
+      if (!el.modalBackdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") openModal(state.modalIndex - 1);
+      if (e.key === "ArrowRight") openModal(state.modalIndex + 1);
+    });
+
+    // Init
+    updateThemeButton();
+    readUrlState();
+    syncControlElementsFromState();
+    renderStats();
+    applyFilters();
+    if (state.openOrder != null) {
+      const idx = filteredRows.findIndex(r => r.order === state.openOrder);
+      if (idx >= 0) openModal(idx);
+    }
+    loadLiveCsvIfHttp();
+  </script>
 </body>
 </html>
