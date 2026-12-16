@@ -22,6 +22,7 @@ const INDEX_HTML_PATH = path.join(ROOT, "index.html");
 
 const EXPECTED_HEADERS = [
   "order",
+  "id",
   "predicted_date_or_era",
   "sort_year",
   "era",
@@ -41,6 +42,10 @@ const VALID_RECORD_TYPES = new Set([
   "Literary / Mythic",
   "Apocryphal / Hoax",
 ]);
+
+// Lowercase words joined by hyphens, with at least one letter: in links, a bare
+// number means an entry's old position (see LEGACY_ENTRY_IDS in the HTML).
+const ID_RE = /^(?=.*[a-z])[a-z0-9]+(-[a-z0-9]+)*$/;
 
 function parseCSV(text) {
   const rows = [];
@@ -107,6 +112,7 @@ function validateAndLoadCSV() {
   }
 
   const records = [];
+  const rowById = new Map();
   let prevYear = -Infinity;
 
   for (let rIdx = 1; rIdx < matrix.length; rIdx++) {
@@ -130,6 +136,18 @@ function validateAndLoadCSV() {
         `Row ${lineNum}: expected order=${rIdx}, found "${obj.order}".`
       );
     }
+
+    if (!ID_RE.test(obj.id)) {
+      throw new Error(
+        `Row ${lineNum}: id "${obj.id}" must be lowercase words joined by hyphens, e.g. "prophet-hen-of-leeds".`
+      );
+    }
+    if (rowById.has(obj.id)) {
+      throw new Error(
+        `Row ${lineNum}: id "${obj.id}" is already used in row ${rowById.get(obj.id)}.`
+      );
+    }
+    rowById.set(obj.id, lineNum);
 
     const sortYear = Number(obj.sort_year);
     if (!Number.isInteger(sortYear)) {
@@ -201,6 +219,22 @@ async function checkUrls(records) {
   console.log(`All ${uniqueUrls.length} unique source URLs responded OK.`);
 }
 
+// Shared links depend on these ids, so renaming or removing one breaks them.
+function checkLegacyIds(records) {
+  const html = fs.readFileSync(TIMELINE_HTML_PATH, "utf8");
+  const match = html.match(/const LEGACY_ENTRY_IDS = (\[[\s\S]*?\]);/);
+  if (!match) {
+    throw new Error("Could not locate `const LEGACY_ENTRY_IDS = [...];` in doomsday_prophecies_timeline.html");
+  }
+  const ids = new Set(records.map((r) => r.id));
+  const missing = JSON.parse(match[1]).filter((id) => !ids.has(id));
+  if (missing.length > 0) {
+    throw new Error(
+      `These ids are used by links people have shared and must stay in the CSV: ${missing.join(", ")}`
+    );
+  }
+}
+
 const INITIAL_DATA_RE = /^([ \t]*const INITIAL_DATA = )\[[\s\S]*?\];/m;
 
 function syncHtml(records) {
@@ -250,6 +284,8 @@ async function main() {
 
   const records = validateAndLoadCSV();
   console.log(`CSV validation passed (${records.length} records, ${EXPECTED_HEADERS.length} columns).`);
+
+  checkLegacyIds(records);
 
   if (doUrlCheck) {
     await checkUrls(records);

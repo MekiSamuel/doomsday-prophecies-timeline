@@ -13,14 +13,14 @@ The world has been ending for 4,000 years. This is an interactive timeline and o
 - Horizontal and table views
 - Search, plus filters for era, period, category, region, trigger and record type
 - Clickable charts by period, trigger, region and category
-- Links that preserve your filters and the open entry
+- Permanent links to entries, which also preserve your filters
 - "Fact or hoax?" quiz
 - CSV import and export
 - Full keyboard control, labels for screen readers, and a button to pause all animation. Animations start paused on devices set to reduce motion.
 - Works offline: open the HTML file directly in a browser
 
 ## Files
-- [`doomsday_prophecies_timeline.csv`](./doomsday_prophecies_timeline.csv): the dataset (67 entries, 13 columns). Each entry has a source link and a `record_type` of `Historical Prediction`, `Literary / Mythic` or `Apocryphal / Hoax`.
+- [`doomsday_prophecies_timeline.csv`](./doomsday_prophecies_timeline.csv): the dataset (67 entries, 14 columns). Each entry has a permanent `id`, a source link and a `record_type` of `Historical Prediction`, `Literary / Mythic` or `Apocryphal / Hoax`.
 - [`doomsday_prophecies_timeline.html`](./doomsday_prophecies_timeline.html): the timeline page, with a copy of the dataset embedded for offline use.
 - [`index.html`](./index.html): a generated copy of the timeline page, served at the site root. Don't edit it directly.
 - [`scripts/validate_and_sync.mjs`](./scripts/validate_and_sync.mjs): validates the CSV and updates both HTML files.
@@ -31,6 +31,8 @@ After editing the CSV or `doomsday_prophecies_timeline.html`, run this (Node 18+
 ```sh
 node scripts/validate_and_sync.mjs --sync
 ```
+
+To add an entry, place its row in date order, renumber `order` below it, and give it a new `id` in lowercase words joined by hyphens, such as `prophet-hen-of-leeds`. Links people share use the `id`, so never change or reuse one.
 
 Commit the regenerated HTML files along with your change. GitHub Actions runs the same script with `--check` on pushes to `main` and on pull requests, and fails if the CSV is invalid or the files are out of sync.
 
