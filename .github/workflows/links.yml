@@ -1,0 +1,22 @@
+name: Check links
+
+# GitHub emails the repository owner when a scheduled run fails
+on:
+  schedule:
+    - cron: "17 6 1 * *" # the first of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Request every source and picture link
+        run: node scripts/validate_and_sync.mjs --check-urls

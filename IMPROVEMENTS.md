@@ -30,22 +30,23 @@ Status of the enhancements planned for the dataset, the timeline page and the Gi
 - [x] **Quiz Fairness:** Clues no longer give the answer away, point to the wrong one, or stop mid-sentence.
 - [x] **Accessibility:** Entries open from the keyboard, dialogs keep focus inside, text contrast is checked in both themes, and animation can be paused.
 
+## 5. More to Read
+- [x] **What Happened Next:** Every entry now says what followed: how believers reacted, what it cost, what grew out of it.
+- [x] **More Hoaxes:** 14 instead of 4, so quiz rounds vary.
+- [x] **Wider Coverage:** First entries from Africa, South America and Oceania (10 in total).
+- [x] **Stronger Sources:** A second source for 21 entries, and several new entries whose main source is not Wikipedia.
+- [x] **Pictures:** Public-domain or CC0 pictures for 27 entries, credited.
+- [x] **On This Day:** The closest anniversary, for the 23 entries with a suitable exact date. Dates of mass deaths are left out.
+- [x] **Guided Trails:** Six short paths through related entries.
+- [x] **Share Cards:** Every entry has its own page, title and picture for shared links.
+
+## 6. Upkeep
+- [x] **Block Bad Deploys:** The site is published by a workflow, only after validation and browser tests pass.
+- [x] **Scheduled Link Check:** Every source and picture link is checked monthly.
+- [x] **Browser Tests in CI:** Filters, views, links, dialogs, trails, quiz and contrast are tested in Chrome on every pull request.
+
 ## Next Ideas
-Roughly in the order they would pay off.
-
-### Content
-- [ ] **"What Happened Next" Column:** 49 of 67 entries only say "Unfulfilled". Record what followed: how believers reacted, what it cost, what grew out of it.
-- [ ] **More Hoaxes:** There are only 4, so every quiz round repeats the same ones. About 10 more would give it variety.
-- [ ] **Wider Coverage:** Europe and North America make up 44 of 67 entries, and Africa, South America and Oceania have none.
-- [ ] **Stronger Sources:** 66 of 67 source links go to Wikipedia. Add a second link to a book, paper or museum record for the major entries.
-
-### Experience
-- [ ] **Pictures:** Public-domain art and photographs for major entries, such as Botticelli's *Mystical Nativity* or 1910 comet postcards, with credits.
-- [ ] **On This Day:** 18 entries have an exact date. Greet visitors with the closest anniversary.
-- [ ] **Guided Trails:** Short themed paths of five or six entries, such as comets, number puzzles, or people who set a second date after the first one failed.
-- [ ] **Share Cards:** Give each entry its own title and picture when its link is shared. This needs one small generated page per entry.
-
-### Upkeep
-- [ ] **Block Bad Deploys:** GitHub Pages publishes `main` even if validation fails. Deploy from the workflow instead, after the check passes.
-- [ ] **Scheduled Link Check:** Run `--check-urls` monthly to catch dead sources.
-- [ ] **Browser Tests in CI:** Automate checks of filters, views, dialogs, the quiz and contrast in a real browser.
+- [ ] **More Second Sources:** Most entries still rely on Wikipedia alone.
+- [ ] **More Pictures:** 60 entries have none yet.
+- [ ] **Keep Widening Coverage:** Coverage is still thin outside Europe and North America, especially for East and Southeast Asia.
+- [ ] **Safari and Screen Readers:** Neither has been tested by hand.
