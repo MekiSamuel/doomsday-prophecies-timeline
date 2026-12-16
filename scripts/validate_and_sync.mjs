@@ -19,6 +19,7 @@ const ROOT = path.resolve(__dirname, "..");
 const CSV_PATH = path.join(ROOT, "doomsday_prophecies_timeline.csv");
 const TIMELINE_HTML_PATH = path.join(ROOT, "doomsday_prophecies_timeline.html");
 const INDEX_HTML_PATH = path.join(ROOT, "index.html");
+const IMAGES_DIR = path.join(ROOT, "images");
 
 const EXPECTED_HEADERS = [
   "order",
@@ -34,8 +35,15 @@ const EXPECTED_HEADERS = [
   "category",
   "description",
   "status",
+  "what_happened_next",
+  "anniversary",
   "source_url",
+  "second_source_title",
+  "second_source_url",
 ];
+
+// Every other column must be filled in
+const OPTIONAL_COLUMNS = new Set(["anniversary", "second_source_title", "second_source_url"]);
 
 const VALID_RECORD_TYPES = new Set([
   "Historical Prediction",
@@ -46,6 +54,13 @@ const VALID_RECORD_TYPES = new Set([
 // Lowercase words joined by hyphens, with at least one letter: in links, a bare
 // number means an entry's old position (see LEGACY_ENTRY_IDS in the HTML).
 const ID_RE = /^(?=.*[a-z])[a-z0-9]+(-[a-z0-9]+)*$/;
+
+function isMonthDay(text) {
+  if (!/^\d\d-\d\d$/.test(text)) return false;
+  const [month, day] = text.split("-").map(Number);
+  const date = new Date(Date.UTC(2000, month - 1, day));
+  return date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
 
 function parseCSV(text) {
   const rows = [];
@@ -169,20 +184,27 @@ function validateAndLoadCSV() {
     }
 
     for (const col of EXPECTED_HEADERS) {
-      if (!obj[col]) {
+      if (!obj[col] && !OPTIONAL_COLUMNS.has(col)) {
         throw new Error(`Row ${lineNum}: empty value in required column "${col}".`);
       }
     }
 
-    try {
-      const parsedUrl = new URL(obj.source_url);
-      if (parsedUrl.protocol !== "https:") {
-        throw new Error("URL must use https://");
+    for (const col of ["source_url", "second_source_url"]) {
+      if (!obj[col]) continue;
+      try {
+        const parsedUrl = new URL(obj[col]);
+        if (parsedUrl.protocol !== "https:") {
+          throw new Error("URL must use https://");
+        }
+      } catch (err) {
+        throw new Error(`Row ${lineNum}: invalid ${col} "${obj[col]}" (${err.message}).`);
       }
-    } catch (err) {
-      throw new Error(
-        `Row ${lineNum}: invalid source_url "${obj.source_url}" (${err.message}).`
-      );
+    }
+    if (Boolean(obj.second_source_title) !== Boolean(obj.second_source_url)) {
+      throw new Error(`Row ${lineNum}: second_source_title and second_source_url must be filled in together.`);
+    }
+    if (obj.anniversary && !isMonthDay(obj.anniversary)) {
+      throw new Error(`Row ${lineNum}: anniversary must be a real date written MM-DD, found "${obj.anniversary}".`);
     }
 
     obj.order = orderNum;
@@ -193,30 +215,82 @@ function validateAndLoadCSV() {
   return records;
 }
 
-async function checkUrls(records) {
-  const uniqueUrls = [...new Set(records.map((r) => r.source_url))];
-  console.log(`Checking ${uniqueUrls.length} unique source URLs...`);
-  const failures = [];
+// Sites that answer scripts with "forbidden" or "too many requests" are up, just not for us.
+const BLOCKED_STATUSES = new Set([401, 403, 405, 429]);
 
-  for (const url of uniqueUrls) {
+async function requestUrl(url) {
+  for (let attempt = 1; ; attempt++) {
+    let problem;
     try {
       const res = await fetch(url, {
-        method: "GET",
         redirect: "follow",
         headers: { "User-Agent": "DoomsdayTimelineValidator/1.0" },
+        signal: AbortSignal.timeout(30000),
       });
-      if (!res.ok) {
-        failures.push(`${url} -> HTTP ${res.status}`);
-      }
+      await res.body?.cancel();
+      if (res.ok) return { state: "ok" };
+      if (BLOCKED_STATUSES.has(res.status)) return { state: "blocked", problem: `HTTP ${res.status}` };
+      problem = `HTTP ${res.status}`;
     } catch (err) {
-      failures.push(`${url} -> ${err.message}`);
+      problem = err.cause?.code || err.message;
     }
+    if (attempt === 3) return { state: "failed", problem };
+    await new Promise((resolve) => setTimeout(resolve, 5000 * attempt));
+  }
+}
+
+async function checkUrls(records, images) {
+  const urls = records.flatMap((r) => [r.source_url, r.second_source_url]);
+  const uniqueUrls = [...new Set([...urls, ...Object.values(images).map((i) => i.source)].filter(Boolean))];
+  console.log(`Checking ${uniqueUrls.length} unique links...`);
+  const found = { ok: [], blocked: [], failed: [] };
+
+  for (const url of uniqueUrls) {
+    const { state, problem } = await requestUrl(url);
+    found[state].push(`${url} -> ${problem}`);
+    await new Promise((resolve) => setTimeout(resolve, 500));
   }
 
-  if (failures.length > 0) {
-    throw new Error(`URL check failed:\n  - ${failures.join("\n  - ")}`);
+  if (found.blocked.length > 0) {
+    console.log(`Could not check ${found.blocked.length} links, because the site refuses automated visits:\n  - ${found.blocked.join("\n  - ")}`);
   }
-  console.log(`All ${uniqueUrls.length} unique source URLs responded OK.`);
+  if (found.failed.length > 0) {
+    throw new Error(`These links are broken:\n  - ${found.failed.join("\n  - ")}`);
+  }
+  console.log(`${found.ok.length} links responded OK, and none are broken.`);
+}
+
+function loadImages(records) {
+  const images = JSON.parse(fs.readFileSync(path.join(IMAGES_DIR, "images.json"), "utf8"));
+  const ids = new Set(records.map((r) => r.id));
+  for (const [id, image] of Object.entries(images)) {
+    if (!ids.has(id)) throw new Error(`images.json: no entry has the id "${id}".`);
+    if (!fs.existsSync(path.join(IMAGES_DIR, `${id}.jpg`))) throw new Error(`images/${id}.jpg is missing.`);
+    for (const key of ["alt", "caption", "license", "source", "width", "height"]) {
+      if (!image[key]) throw new Error(`images.json: "${id}" has no ${key}.`);
+    }
+  }
+  for (const file of fs.readdirSync(IMAGES_DIR)) {
+    if (file.endsWith(".jpg") && !images[file.slice(0, -4)]) {
+      throw new Error(`images/${file} has no description or credit in images.json.`);
+    }
+  }
+  return images;
+}
+
+// Guided trails name entries by id and must list them in date order.
+function checkTrails(records) {
+  const html = fs.readFileSync(TIMELINE_HTML_PATH, "utf8");
+  const order = new Map(records.map((r) => [r.id, r.order]));
+  const block = html.match(/const TRAILS = \[([\s\S]*?)\n    \];/);
+  const trails = block ? [...block[1].matchAll(/entries: (\[[^\]]*\])/g)].map((m) => JSON.parse(m[1])) : [];
+  if (trails.length === 0) throw new Error("Could not read `const TRAILS` in doomsday_prophecies_timeline.html");
+  for (const trail of trails) {
+    trail.forEach((id, i) => {
+      if (!order.has(id)) throw new Error(`TRAILS: no entry has the id "${id}".`);
+      if (i > 0 && order.get(id) <= order.get(trail[i - 1])) throw new Error(`TRAILS: "${id}" is out of date order.`);
+    });
+  }
 }
 
 // Shared links depend on these ids, so renaming or removing one breaks them.
@@ -235,40 +309,40 @@ function checkLegacyIds(records) {
   }
 }
 
-const INITIAL_DATA_RE = /^([ \t]*const INITIAL_DATA = )\[[\s\S]*?\];/m;
+// The two generated lines in the page
+const GENERATED = [
+  { name: "INITIAL_DATA", re: /^([ \t]*const INITIAL_DATA = )(\[.*\]);(?=\r?$)/m },
+  { name: "IMAGES", re: /^([ \t]*const IMAGES = )(\{.*\});(?=\r?$)/m },
+];
 
-function syncHtml(records) {
-  const html = fs.readFileSync(TIMELINE_HTML_PATH, "utf8");
-  if (!INITIAL_DATA_RE.test(html)) {
-    throw new Error("Could not locate `const INITIAL_DATA = [...];` in doomsday_prophecies_timeline.html");
-  }
+// "</" inside a script could end it early
+const serialize = (value) => JSON.stringify(value).replace(/<\//g, "<\\/");
 
-  const serialized = JSON.stringify(records);
-  const updatedHtml = html.replace(INITIAL_DATA_RE, `$1${serialized};`);
-  fs.writeFileSync(TIMELINE_HTML_PATH, updatedHtml, "utf8");
-  fs.writeFileSync(INDEX_HTML_PATH, updatedHtml, "utf8");
+function withGenerated(html, records, images) {
+  const values = { INITIAL_DATA: serialize(records), IMAGES: serialize(images) };
+  return GENERATED.reduce((text, { name, re }) => {
+    if (!re.test(text)) throw new Error(`Could not locate \`const ${name} = ...;\` in doomsday_prophecies_timeline.html`);
+    return text.replace(re, (_, start) => `${start}${values[name]};`);
+  }, html);
+}
+
+function syncHtml(records, images) {
+  const html = withGenerated(fs.readFileSync(TIMELINE_HTML_PATH, "utf8"), records, images);
+  fs.writeFileSync(TIMELINE_HTML_PATH, html, "utf8");
+  fs.writeFileSync(INDEX_HTML_PATH, html, "utf8");
   console.log(
-    `Synced ${records.length} records into doomsday_prophecies_timeline.html and index.html.`
+    `Synced ${records.length} records and ${Object.keys(images).length} pictures into doomsday_prophecies_timeline.html and index.html.`
   );
 }
 
-function checkHtmlSync(records) {
+function checkHtmlSync(records, images) {
   const html = fs.readFileSync(TIMELINE_HTML_PATH, "utf8");
-  const match = html.match(INITIAL_DATA_RE);
-  if (!match) {
-    throw new Error("Could not locate `const INITIAL_DATA = [...];` in doomsday_prophecies_timeline.html");
-  }
-
-  const embedded = match[0].replace(/^[ \t]*const INITIAL_DATA = /, "").replace(/;$/, "");
-  const expected = JSON.stringify(records);
-  if (embedded !== expected) {
+  if (withGenerated(html, records, images) !== html) {
     throw new Error(
-      "Embedded INITIAL_DATA in doomsday_prophecies_timeline.html is out of sync with CSV. Run `node scripts/validate_and_sync.mjs --sync`."
+      "The data embedded in doomsday_prophecies_timeline.html is out of date. Run `node scripts/validate_and_sync.mjs --sync`."
     );
   }
-
-  const indexHtml = fs.readFileSync(INDEX_HTML_PATH, "utf8");
-  if (indexHtml !== html) {
+  if (fs.readFileSync(INDEX_HTML_PATH, "utf8") !== html) {
     throw new Error(
       "index.html is out of sync with doomsday_prophecies_timeline.html. Run `node scripts/validate_and_sync.mjs --sync`."
     );
@@ -286,15 +360,17 @@ async function main() {
   console.log(`CSV validation passed (${records.length} records, ${EXPECTED_HEADERS.length} columns).`);
 
   checkLegacyIds(records);
+  checkTrails(records);
+  const images = loadImages(records);
 
   if (doUrlCheck) {
-    await checkUrls(records);
+    await checkUrls(records, images);
   }
   if (doSync) {
-    syncHtml(records);
+    syncHtml(records, images);
   }
   if (doCheck) {
-    checkHtmlSync(records);
+    checkHtmlSync(records, images);
   }
 }
 
