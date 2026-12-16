@@ -24,7 +24,7 @@ To view the page, open `doomsday_prophecies_timeline.html` directly (uses embedd
 
 Run `--sync` after editing **either** the CSV or the timeline HTML, or `--check` will fail.
 
-The page renders `INITIAL_DATA` first. Over HTTP(S), `loadLiveCsvIfHttp()` then fetches the CSV and re-renders, so stale embedded data is hidden when served and only shows up under `file://` or if the fetch fails.
+The page renders `INITIAL_DATA` first. Over HTTP(S), `loadLiveCsvIfHttp()` then fetches the CSV and re-renders if it differs, so stale embedded data is hidden when served and only shows up under `file://` or if the fetch fails.
 
 ## CSV rules (enforced by the script)
 
@@ -37,15 +37,24 @@ Adding or renaming a column touches several places: `EXPECTED_HEADERS` in the sc
 
 ## Page architecture
 
-All JS is in one inline script at the bottom of the HTML:
+All CSS is in one `<style>` block (a second one holds the two embedded font subsets) and all JS is in one inline script at the bottom of the HTML. Nothing may load from another host: the page has to work offline from `file://`.
 
 - **Data flow:** `allRows` (embedded, live or user-imported CSV) → `getActiveUniverse()` (drops rows after `PRESENT_HORIZON_YEAR` unless the far-future toggle is on) → `applyFilters()` → `filteredRows` → render functions.
-- **State:** a single `state` object. Handlers mutate it and call `applyFilters()`, which re-renders the charts, scrubber, era bar and timeline and then updates the URL. `renderStats()` is separate and must be called when `allRows` or the far-future toggle changes.
-- **Deep links:** a new filter needs support in `syncUrlState()`, `readUrlState()`, `syncControlElementsFromState()`/`populateDropdowns()`, the `isFiltered` check and the reset handler.
-- **Modal:** `openModal(idx)` takes an index into `filteredRows`, whereas `state.openOrder` and the URL use the row's `order`.
-- **Horizon year:** 2026 appears in `PRESENT_HORIZON_YEAR` but is also hardcoded in the `CENTURY_BUCKETS` ids/labels and in page copy.
-- **Quiz:** `sanitizeQuizTitle()` and `sanitizeQuizClue()` strip wording that gives away the answer (e.g. a trailing "Myth" or "Hoax"). Check them when adding hoax entries.
-- CSV values, including user-imported ones, are rendered through `innerHTML`: use `escapeHtml()` for text and `isSafeHttpUrl()` for links.
-- Colors are CSS variables with dark defaults on `:root` and overrides under `html[data-theme="light"]`; update both themes.
+- **State:** a single `state` object. Handlers mutate it and call `applyFilters()`, which re-renders the filter chips, charts, map, era list and timeline and then updates the URL. `renderStats()` is separate and must be called when `allRows` or the far-future toggle changes.
+- **Adding a filter:** update `FILTER_LABELS` (drives the chips, `isFiltered()` and reset), `applyFilters()`, `syncUrlState()`, `readUrlState()` and, for a dropdown, `populateDropdowns()`.
+- **CSV values used as keys:** `ERAS` maps each `era` to its introduction, short label and sky colors, and `TRIGGER_ICONS` maps each `trigger` to an SVG `<symbol>`. Unknown values fall back safely, but a new era or trigger in the CSV should be added to both. Era introductions state facts taken from that era's rows, so update them together.
+- **Entry dialog:** `openModal(idx)` takes an index into `filteredRows`, whereas `state.openOrder` and the URL use the row's `order`. `openDialog()`/`closeDialog()` make the rest of the page `inert` and restore focus; any new top-level element belongs in `behindDialog()`.
+- **Map:** `renderScrubber()` keeps its dots between renders (`mapDots`, keyed by `order`) so they animate between layouts. The URL values `log`, `linear` and `rank` mean "Recent years stretched" (a power curve, the default), "To scale" and "By era".
+- **Reading position:** `measureRows()` caches offsets and `updateReading()` uses them for the year counter, spine, lit symbols, current era and sky tint. Anything that changes the timeline's layout must lead to a new `measureRows()` (a `ResizeObserver` on `#page` covers most cases).
+- **Horizon year:** 2026 appears in `PRESENT_HORIZON_YEAR` but is also hardcoded in a `CENTURY_BUCKETS` id and in page copy.
+- **Quiz:** `sanitizeQuizTitle()`, `sanitizeQuizClue()` and `sanitizeQuizDate()` remove wording that reveals the answer or misleads. Check all three when adding or editing hoaxes.
+- CSV values, including user-imported ones, are rendered through `innerHTML`: use `show()` (curly quotes plus escaping) or `escapeHtml()` for text and `isSafeHttpUrl()` for links.
 
-`docs/preview.png` (1200×630) is used by both the README and the `og:image` tag; retake it after significant visual changes.
+### Visual system
+
+- **Themes:** dark is the night of the eclipse, light is the morning after. Colors are CSS variables on `:root` with overrides under `html[data-theme="light"]`; update both. `--mark-*` colors are for data marks only and were checked for color-blind separation as a set; use the matching `--*-text` for text.
+- **Eclipse:** `eclipse.place(offset)` derives every layer from the moon's distance from the sun (0 = totality). Page load, theme switch and scrolling only change that number. The corona is painted once per theme into two canvases in short slices, then only rotated by CSS.
+- **Motion:** `data-motion="on|off"` on `<html>` is set in the head script from a saved choice or the device's reduced-motion setting. CSS stops everything under `html[data-motion="off"]`; JS must check `motionOff()` before animating and use `scrollMode()` for scrolling. If animations seem to be missing, check the operating system's reduced-motion setting first.
+- **Stars** are skipped where text sits directly on the sky (`quiet` areas in `ambient`), because they read as stray punctuation.
+
+`docs/preview.png` (1200×630) is used by both the README and the `og:image` tag; retake it after significant visual changes. `IMPROVEMENTS.md` lists finished work and ideas for what to do next.

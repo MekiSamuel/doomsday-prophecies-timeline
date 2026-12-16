@@ -1,19 +1,22 @@
 # Doomsday Prophecies & Apocalyptic Myths Timeline
 
-An interactive, self-contained HTML timeline and chronological CSV dataset tracking recorded doomsday predictions, ancient apocalyptic literature, and debunked end-of-the-world myths from **2800 BCE (claimed) through 2026 CE**, plus a few far-future predictions.
+The world has been ending for 4,000 years. This is an interactive timeline and open dataset of recorded doomsday predictions, ancient apocalyptic literature, and debunked end-of-the-world myths, from **2800 BCE (claimed) through 2026 CE**, plus a few dates still to come.
 
 **[View the live timeline](https://mekisamuel.github.io/doomsday-prophecies-timeline/)**
 
-[![Timeline preview showing summary stats and the timeline density map](./docs/preview.png)](https://mekisamuel.github.io/doomsday-prophecies-timeline/)
+[![The timeline's header: a total solar eclipse above a skyline that runs from an ancient ziggurat to modern towers](./docs/preview.png)](https://mekisamuel.github.io/doomsday-prophecies-timeline/)
 
 ## Features
-- Timeline, horizontal and table views in light and dark themes
-- Search, plus filters for era, category, region, trigger and record type
-- Density map with rank-spaced, true-time and log scales
-- Clickable charts by century, category, trigger and region
+- An eclipse that reaches totality as the page opens and ends as you scroll. Light mode is the morning after.
+- A reading view with a short introduction to each era, a running year counter, and a sky that changes color as you move through history
+- A map of every prediction, arranged three ways: recent years stretched, to scale, or by era
+- Horizontal and table views
+- Search, plus filters for era, period, category, region, trigger and record type
+- Clickable charts by period, trigger, region and category
 - Links that preserve your filters and the open entry
-- "Fact or Hoax?" quiz
+- "Fact or hoax?" quiz
 - CSV import and export
+- Full keyboard control, labels for screen readers, and a button to pause all animation. Animations start paused on devices set to reduce motion.
 - Works offline: open the HTML file directly in a browser
 
 ## Files
@@ -30,3 +33,6 @@ node scripts/validate_and_sync.mjs --sync
 ```
 
 Commit the regenerated HTML files along with your change. GitHub Actions runs the same script with `--check` on pushes to `main` and on pull requests, and fails if the CSV is invalid or the files are out of sync.
+
+## Credits
+Headings are set in IM FELL French Canon by Igino Marini, with numerals from Libre Caslon Display. Both are embedded under the [SIL Open Font License](https://openfontlicense.org).
