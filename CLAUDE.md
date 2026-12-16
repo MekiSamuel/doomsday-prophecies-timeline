@@ -28,8 +28,9 @@ The page renders `INITIAL_DATA` first. Over HTTP(S), `loadLiveCsvIfHttp()` then 
 
 ## CSV rules (enforced by the script)
 
-- The 13 columns must match `EXPECTED_HEADERS` exactly, and every cell must be non-empty.
-- `order` is 1..N with no gaps, and `sort_year` is an integer (negative = BCE) that never decreases. Inserting a row mid-file means renumbering every later row, which also changes what existing `?entry=<order>` deep links point to.
+- The 14 columns must match `EXPECTED_HEADERS` exactly, and every cell must be non-empty.
+- `order` is 1..N with no gaps, and `sort_year` is an integer (negative = BCE) that never decreases. Inserting a row mid-file means renumbering every later row.
+- `id` is a unique, permanent slug (lowercase, hyphenated, at least one letter) used in `?entry=<id>` links. Never rename, remove or reuse one, even if the title changes. Numeric links from before ids existed resolve through `LEGACY_ENTRY_IDS` in the HTML: never edit that list. The script fails if one of its ids leaves the CSV, but cannot detect renames of ids added later.
 - `record_type` is one of `Historical Prediction`, `Literary / Mythic`, `Apocryphal / Hoax`. These exact strings are also hardcoded in the page (styling, filter pills, stats, quiz).
 - `source_url` must be `https://`.
 
@@ -43,7 +44,7 @@ All CSS is in one `<style>` block (a second one holds the two embedded font subs
 - **State:** a single `state` object. Handlers mutate it and call `applyFilters()`, which re-renders the filter chips, charts, map, era list and timeline and then updates the URL. `renderStats()` is separate and must be called when `allRows` or the far-future toggle changes.
 - **Adding a filter:** update `FILTER_LABELS` (drives the chips, `isFiltered()` and reset), `applyFilters()`, `syncUrlState()`, `readUrlState()` and, for a dropdown, `populateDropdowns()`.
 - **CSV values used as keys:** `ERAS` maps each `era` to its introduction, short label and sky colors, and `TRIGGER_ICONS` maps each `trigger` to an SVG `<symbol>`. Unknown values fall back safely, but a new era or trigger in the CSV should be added to both. Era introductions state facts taken from that era's rows, so update them together.
-- **Entry dialog:** `openModal(idx)` takes an index into `filteredRows`, whereas `state.openOrder` and the URL use the row's `order`. `openDialog()`/`closeDialog()` make the rest of the page `inert` and restore focus; any new top-level element belongs in `behindDialog()`.
+- **Entry dialog:** `openModal(idx)` takes an index into `filteredRows`, whereas `state.openId` and the URL use the row's `id` (null for imported CSVs without ids). `openLinkedEntry()` opens an entry from a link and clears filters that would hide it. `openDialog()`/`closeDialog()` make the rest of the page `inert` and restore focus; any new top-level element belongs in `behindDialog()`.
 - **Map:** `renderScrubber()` keeps its dots between renders (`mapDots`, keyed by `order`) so they animate between layouts. The URL values `log`, `linear` and `rank` mean "Recent years stretched" (a power curve, the default), "To scale" and "By era".
 - **Reading position:** `measureRows()` caches offsets and `updateReading()` uses them for the year counter, spine, lit symbols, current era and sky tint. Anything that changes the timeline's layout must lead to a new `measureRows()` (a `ResizeObserver` on `#page` covers most cases).
 - **Horizon year:** 2026 appears in `PRESENT_HORIZON_YEAR` but is also hardcoded in a `CENTURY_BUCKETS` id and in page copy.

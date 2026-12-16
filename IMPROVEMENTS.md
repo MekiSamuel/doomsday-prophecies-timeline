@@ -7,6 +7,7 @@ Status of the enhancements planned for the dataset, the timeline page and the Gi
 - [x] **Geographic Region / Culture:** `region` column with a filter.
 - [x] **Broader Global Traditions & Far-Future Entries:** Zoroastrian *Frashokereti*, Norse *Ragnarök* and Hindu *Kali Yuga*, plus a toggle for far-future predictions (Newton's `2060`, Talmudic `2240`, Nostradamus's `3797`).
 - [x] **Mechanism / Trigger Tagging:** `trigger` column with a filter.
+- [x] **Permanent Entry Links:** A fixed `id` column (e.g. `prophet-hen-of-leeds`) used in shared links, so adding entries no longer breaks them. Older numbered links still open the right entry.
 
 ## 2. Visuals & Interactive Features (`doomsday_prophecies_timeline.html`)
 - [x] **Live CSV Fetch (with Offline Fallback):** The CSV is fetched over HTTP/HTTPS; embedded `INITIAL_DATA` is used otherwise.
@@ -33,7 +34,6 @@ Status of the enhancements planned for the dataset, the timeline page and the Gi
 Roughly in the order they would pay off.
 
 ### Content
-- [ ] **Permanent Entry Links:** Shared links use `?entry=<order>`, and `order` is renumbered whenever an entry is added mid-timeline. Add a fixed `id` column (e.g. `prophet-hen-of-leeds`) **before adding more entries**.
 - [ ] **"What Happened Next" Column:** 49 of 67 entries only say "Unfulfilled". Record what followed: how believers reacted, what it cost, what grew out of it.
 - [ ] **More Hoaxes:** There are only 4, so every quiz round repeats the same ones. About 10 more would give it variety.
 - [ ] **Wider Coverage:** Europe and North America make up 44 of 67 entries, and Africa, South America and Oceania have none.
