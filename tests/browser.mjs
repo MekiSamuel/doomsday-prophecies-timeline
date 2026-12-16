@@ -302,9 +302,13 @@ async function checkContrast(label) {
       if (!n.textContent.trim() || (dialog && !dialog.contains(e)) || e.closest('[disabled], .map-dot, .scrubber-tooltip, .topbar .brand')) continue;
       const s = getComputedStyle(e); if (s.visibility !== 'visible') continue;
       let opacity = 1; for (let p = e; p; p = p.parentElement) opacity *= getComputedStyle(p).opacity; if (opacity < 0.95) continue;
-      const box = e.closest('.modal-scroll')?.getBoundingClientRect(); // text cut off by the dialog's edge is not readable anyway
+      // Measure only what is visible: text can be cut off by an ellipsis or by the dialog's edge
+      const clips = []; for (let p = e; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible') clips.push(p.getBoundingClientRect());
       const range = document.createRange(); range.selectNodeContents(n);
-      for (const q of range.getClientRects()) { if ((box && (q.top < box.top || q.bottom > box.bottom)) || q.width < 4 || q.top < 66 || q.bottom > innerHeight - 2 || q.left < 0 || q.right > innerWidth) continue;
+      for (const full of range.getClientRects()) {
+        const left = Math.max(full.left, ...clips.map(c => c.left)), right = Math.min(full.right, ...clips.map(c => c.right));
+        const q = { left, right, top: full.top, bottom: full.bottom, width: right - left, height: full.height };
+        if (clips.some(c => q.top < c.top - 1 || q.bottom > c.bottom + 1) || q.width < 4 || q.top < 66 || q.bottom > innerHeight - 2 || q.left < 0 || q.right > innerWidth) continue;
         const hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); if (!hit || !(e.contains(hit) || hit.contains(e))) continue;
         out.push({ text: n.textContent.trim().slice(0, 40), x: q.left, y: q.top, w: q.width, h: q.height, color: s.color.match(/[\\d.]+/g).slice(0, 3).map(Number), size: parseFloat(s.fontSize), weight: +s.fontWeight }); } }
     return out; })()`);
