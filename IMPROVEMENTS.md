@@ -33,10 +33,10 @@ Status of the enhancements planned for the dataset, the timeline page and the Gi
 ## 5. More to Read
 - [x] **What Happened Next:** Every entry now says what followed: how believers reacted, what it cost, what grew out of it.
 - [x] **100 Entries:** 13 more, mostly from Asia and Africa: the Yellow Turbans, the Ghost Dance, Birsa Munda, the Dami Mission, Aum Shinrikyo and the 2025 manga prophecy among them.
-- [x] **Fact Check:** The claims in the 20 entries before those were compared with their full sources, and unsupported details were corrected.
-- [x] **More Hoaxes:** 14 instead of 4, so quiz rounds vary.
+- [x] **Fact Check:** All older entries were compared with their sources, and unsupported details were corrected or removed.
+- [x] **More Hoaxes:** 15 instead of 4, so quiz rounds vary.
 - [x] **Wider Coverage:** Africa, South America and Oceania (13 in total), and East and Southeast Asia (10).
-- [x] **Stronger Sources:** A second source for 61 entries, and several new entries whose main source is not Wikipedia.
+- [x] **Stronger Sources:** A second source for 69 entries, and several new entries whose main source is not Wikipedia.
 - [x] **Pictures:** Public-domain or CC0 pictures for 64 entries, credited.
 - [x] **On This Day:** The closest anniversary, for the 23 entries with a suitable exact date. Dates of mass deaths are left out.
 - [x] **Guided Trails:** Nine short paths through related entries.
@@ -52,8 +52,7 @@ Status of the enhancements planned for the dataset, the timeline page and the Gi
 - [x] **Printing:** Prints dark text on white in both themes.
 
 ## Next Ideas
-- [ ] **More Second Sources:** 39 entries still have one source.
+- [ ] **More Second Sources:** 31 entries still have one source.
 - [ ] **More Pictures:** 36 entries have none, often because no copyright-free picture exists.
-- [ ] **Fact-Check the Older Entries:** The first 67 entries have not had the same full check against their sources.
 - [ ] **Keep Widening Coverage:** South Asia, the Islamic world and Latin America are still thin.
 - [ ] **Real Phones and Screen Readers:** WebKit, the engine behind Safari, passes a short check, but no real iPhone or screen reader has been tried.
