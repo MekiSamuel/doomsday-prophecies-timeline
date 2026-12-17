@@ -32,21 +32,28 @@ Status of the enhancements planned for the dataset, the timeline page and the Gi
 
 ## 5. More to Read
 - [x] **What Happened Next:** Every entry now says what followed: how believers reacted, what it cost, what grew out of it.
+- [x] **100 Entries:** 13 more, mostly from Asia and Africa: the Yellow Turbans, the Ghost Dance, Birsa Munda, the Dami Mission, Aum Shinrikyo and the 2025 manga prophecy among them.
+- [x] **Fact Check:** The claims in the 20 entries before those were compared with their full sources, and unsupported details were corrected.
 - [x] **More Hoaxes:** 14 instead of 4, so quiz rounds vary.
-- [x] **Wider Coverage:** First entries from Africa, South America and Oceania (10 in total).
-- [x] **Stronger Sources:** A second source for 21 entries, and several new entries whose main source is not Wikipedia.
-- [x] **Pictures:** Public-domain or CC0 pictures for 27 entries, credited.
+- [x] **Wider Coverage:** Africa, South America and Oceania (13 in total), and East and Southeast Asia (10).
+- [x] **Stronger Sources:** A second source for 61 entries, and several new entries whose main source is not Wikipedia.
+- [x] **Pictures:** Public-domain or CC0 pictures for 64 entries, credited.
 - [x] **On This Day:** The closest anniversary, for the 23 entries with a suitable exact date. Dates of mass deaths are left out.
-- [x] **Guided Trails:** Six short paths through related entries.
-- [x] **Share Cards:** Every entry has its own page, title and picture for shared links.
+- [x] **Guided Trails:** Nine short paths through related entries.
+- [x] **Share Cards:** Every entry has its own readable page, title and picture for shared links.
 
 ## 6. Upkeep
 - [x] **Block Bad Deploys:** The site is published by a workflow, only after validation and browser tests pass.
 - [x] **Scheduled Link Check:** Every source and picture link is checked monthly.
 - [x] **Browser Tests in CI:** Filters, views, links, dialogs, trails, quiz and contrast are tested in Chrome on every pull request.
 
+- [x] **No Fixed Year:** The line between past and far future follows the visitor's own year.
+- [x] **Search Engines:** A sitemap, and entry pages that can be listed instead of redirecting.
+- [x] **Printing:** Prints dark text on white in both themes.
+
 ## Next Ideas
-- [ ] **More Second Sources:** Most entries still rely on Wikipedia alone.
-- [ ] **More Pictures:** 60 entries have none yet.
-- [ ] **Keep Widening Coverage:** Coverage is still thin outside Europe and North America, especially for East and Southeast Asia.
-- [ ] **Safari and Screen Readers:** Neither has been tested by hand.
+- [ ] **More Second Sources:** 39 entries still have one source.
+- [ ] **More Pictures:** 36 entries have none, often because no copyright-free picture exists.
+- [ ] **Fact-Check the Older Entries:** The first 67 entries have not had the same full check against their sources.
+- [ ] **Keep Widening Coverage:** South Asia, the Islamic world and Latin America are still thin.
+- [ ] **Real Phones and Screen Readers:** WebKit, the engine behind Safari, passes a short check, but no real iPhone or screen reader has been tried.

@@ -19,7 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const rows = JSON.parse(html.match(/const INITIAL_DATA = (.*);\r?$/m)[1]);
 const images = JSON.parse(html.match(/const IMAGES = (.*);\r?$/m)[1]);
-const present = rows.filter((r) => r.sort_year <= 2026);
+const present = rows.filter((r) => r.sort_year <= Math.max(2026, new Date().getFullYear()));
 
 const tests = [];
 const test = (name, body) => tests.push({ name, body });
@@ -76,6 +76,32 @@ test("filters, chips and reset", async () => {
   assert.equal(await run("filteredRows.length"), rows.length);
 });
 
+test("the far future starts after the visitor's own year", async () => {
+  for (const year of [2027, 2060, 2020]) {
+    const { identifier } = await chrome.send("Page.addScriptToEvaluateOnNewDocument", {
+      source: `{ const Real = Date; window.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [Real.UTC(${year}, 5, 15)])); } }; }`,
+    });
+    try {
+      await open();
+      assert.equal(await run("PRESENT_HORIZON_YEAR"), Math.max(2026, year));
+      assert.equal(await run("filteredRows.length"), rows.filter((r) => r.sort_year <= Math.max(2026, year)).length);
+      assert.doesNotMatch(await run("document.title + document.body.innerText"), /2026\+|2027\+/);
+    } finally {
+      await chrome.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+    }
+  }
+});
+
+test("filter links from before 2027 still work", async () => {
+  const future = rows.filter((r) => r.era === "Far Future").length;
+  for (const query of ["?future=1&era=Far+Future+%282027%2B%29", "?future=1&bucket=2027%2B"]) {
+    await open(query);
+    assert.equal(await run("filteredRows.length"), future, query);
+  }
+  await open("?bucket=2001-2026");
+  assert.equal(await run("filteredRows.length"), present.filter((r) => r.sort_year >= 2001).length);
+});
+
 test("map dots do not overlap in any arrangement", async () => {
   await open();
   await run("el.scrubberTrack.scrollIntoView({ behavior: 'instant', block: 'center' })"); // dots spread out once seen
@@ -94,7 +120,7 @@ test("map dots do not overlap in any arrangement", async () => {
 test("every entry link opens its entry", async () => {
   await open();
   for (const row of rows) {
-    await run(`closeModal(); openLinkedEntry("${row.id}")`);
+    await run(`openLinkedEntry("${row.id}")`); // without closing first: Chrome allows 200 address changes in 30 seconds
     assert.equal(straight(await dialogTitle()), straight(row.event_or_prediction_title));
     assert.ok((await run("location.search")).includes(`entry=${row.id}`));
   }
@@ -254,6 +280,23 @@ test("no sideways scrolling at any width", async () => {
   await chrome.size(1440, 900);
 });
 
+test("prints dark text on white, whatever the theme", async () => {
+  for (const theme of ["dark", "light"]) {
+    await chrome.send("Emulation.setEmulatedMedia", {
+      media: "print",
+      features: [{ name: "prefers-color-scheme", value: theme }, { name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    await open();
+    const colors = await run(`(() => { const card = document.querySelector(".tl-card"); const rgb = v => v.match(/[\\d.]+/g).map(Number);
+      return { card: rgb(getComputedStyle(card).backgroundColor), texts: [".card-desc", ".era-meta", ".era-intro", "#resultsCount"].map(q => rgb(getComputedStyle(document.querySelector(q)).color)) }; })()`);
+    const [r, g, b, alpha = 1] = colors.card;
+    assert.ok(alpha === 0 || Math.min(r, g, b) > 240, `${theme}: cards print with a dark background`);
+    for (const text of colors.texts) assert.ok(contrast(text, [255, 255, 255]) >= 4.5, `${theme}: text prints too faint`);
+  }
+  await chrome.send("Emulation.setEmulatedMedia", { media: "" });
+  await chrome.media("dark");
+});
+
 // ---------------------------------------------------------------- Contrast (WCAG AA)
 // Compares each visible text color with the pixels that are really behind it.
 function decodePng(buffer) {
@@ -333,7 +376,7 @@ for (const theme of ["dark", "light"]) {
       await chrome.media(theme);
       await open();
       await checkContrast("header");
-      for (const selector of ["#mapPanel", ".discover", "#era-medieval", "#era-19th-century", "#outro"]) {
+      for (const selector of ["#mapPanel", ".discover", "#era-medieval", "#era-19th-century", "#outro", ".footer"]) {
         await run(`document.querySelector('${selector}').scrollIntoView({ behavior: 'instant' }); window.scrollBy({ top: -80, behavior: 'instant' })`);
         await checkContrast(selector);
       }

@@ -21,7 +21,9 @@ const CHROME_PATHS = [
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
   ".csv": "text/csv; charset=utf-8",
+  ".xml": "application/xml",
   ".jpg": "image/jpeg",
   ".png": "image/png",
 };

@@ -1,4 +1,20 @@
 {
+  "adelaide-tidal-wave-1976": {
+    "alt": "Crowds at a seaside amusement park with roller coasters",
+    "caption": "The seafront at Glenelg in 1930. State Library of South Australia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Glenelg_1930_B-7477.jpg",
+    "width": 900,
+    "height": 672
+  },
+  "albert-porta-sunspot": {
+    "alt": "Two dark sunspots on the grainy surface of the sun",
+    "caption": "Sunspots seen by the Hinode spacecraft, 2006. Photo: NASA / JAXA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:172197main_NASA_Flare_Gband_lg-withouttext.jpg",
+    "width": 900,
+    "height": 596
+  },
   "aztec-new-fire-ceremony": {
     "alt": "Codex page showing priests feeding bundles of wood into a fire inside a temple",
     "caption": "New Fire ceremony, Codex Borbonicus, 16th century",
@@ -7,6 +23,14 @@
     "width": 900,
     "height": 856
   },
+  "babylonian-eclipse-omens": {
+    "alt": "Broken clay tablet covered in rows of wedge-shaped writing",
+    "caption": "Cuneiform commentary on Enuma Anu Enlil, late 1st millennium BCE. The Metropolitan Museum of Art",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_commentary_on_Enuma_Anu_Enlil,_tablet_5_MET_DP-442-002.jpg",
+    "width": 900,
+    "height": 675
+  },
   "beatus-of-liebana": {
     "alt": "Four horsemen riding across bands of bright yellow and orange",
     "caption": "The Four Horsemen, from the Facundus copy of the Beatus commentary, 1047",
@@ -14,6 +38,14 @@
     "source": "https://commons.wikimedia.org/wiki/File:B_Facundus_135.jpg",
     "width": 627,
     "height": 900
+  },
+  "birsa-munda-1895": {
+    "alt": "A young man in white stands between rows of armed policemen",
+    "caption": "Birsa Munda after his capture, 1900",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Birsa_Munda_captured_and_conducted_to_Ranchi.jpg",
+    "width": 717,
+    "height": 455
   },
   "black-death": {
     "alt": "An army of skeletons sweeps across a burning landscape",
@@ -31,12 +63,28 @@
     "width": 900,
     "height": 750
   },
+  "book-of-daniel": {
+    "alt": "Four strange beasts, one with wings and one with four heads, coming ashore from a stormy sea",
+    "caption": "Daniel's four beasts, woodcut after Hans Holbein the Younger, 16th century",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Daniel_4_Beasts.JPG",
+    "width": 677,
+    "height": 467
+  },
   "botticelli-tribulation": {
     "alt": "Angels dance in a circle above the stable where Christ is born",
     "caption": "Sandro Botticelli, Mystic Nativity, 1500",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Mystic_Nativity,_Sandro_Botticelli.jpg",
     "width": 622,
+    "height": 900
+  },
+  "byzantine-seventh-millennium": {
+    "alt": "God spreads his arms above a round picture of the newly made world",
+    "caption": "The Creation of the World, Russian icon, early 18th century",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Creation_of_world_icon_(Russia,_18_c.).jpeg",
+    "width": 628,
     "height": 900
   },
   "canudos": {
@@ -55,6 +103,14 @@
     "width": 900,
     "height": 797
   },
+  "einstein-bees": {
+    "alt": "Close-up of a honey bee",
+    "caption": "A honey bee",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bee1web.jpg",
+    "width": 900,
+    "height": 675
+  },
   "first-enoch": {
     "alt": "Enoch sits with an open book, surrounded by figures",
     "caption": "William Blake, Enoch, c. 1806-07",
@@ -62,6 +118,14 @@
     "source": "https://commons.wikimedia.org/wiki/File:Enoch_(BM_1874,0711.1028).jpg",
     "width": 900,
     "height": 627
+  },
+  "ghost-dance-1891": {
+    "alt": "Lakota men and women dancing in a wide circle",
+    "caption": "The Ghost Dance at Pine Ridge, by Frederic Remington, 1890",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Ghost_dance_by_the_Ogallala_(sic)_Sioux_at_Pine_Ridge_Agency_..._Dakota_-_Frederic_Remington,_Pine_Ridge,_S._Dak._LCCN90707734.jpg",
+    "width": 900,
+    "height": 623
   },
   "great-disappointment": {
     "alt": "A printed chart of beasts, statues and columns of dates ending in 1843",
@@ -87,6 +151,22 @@
     "width": 900,
     "height": 278
   },
+  "hans-hut": {
+    "alt": "Bearded man in a wide hat standing in a prison cell",
+    "caption": "Hans Hut, engraving by Christoffel van Sichem",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hans_Hut.jpg",
+    "width": 747,
+    "height": 900
+  },
+  "harmonic-convergence": {
+    "alt": "Snow-covered mountain under a blue sky",
+    "caption": "Mount Shasta, California. Photo: Caia Cupito and Ore-Cal RC&D",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:MtShasta_SnowCapped.jpg",
+    "width": 900,
+    "height": 572
+  },
   "heavens-gate": {
     "alt": "A small comet low in the evening sky above trees",
     "caption": "Comet Hale-Bopp over Pennsylvania, 1997. Photo: James Stuby",
@@ -94,6 +174,30 @@
     "source": "https://commons.wikimedia.org/wiki/File:Comet_Hale-Bopp_from_State_College_PA_1997.jpg",
     "width": 842,
     "height": 580
+  },
+  "hilarius-of-poitiers-365": {
+    "alt": "A bishop in blue sits on a throne among rows of other bishops",
+    "caption": "Saint Hilary among the bishops, by Jean Fouquet, c. 1452-1460",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Heures_d%E2%80%99%C3%89tienne_Chevalier_-_Saint_Hilaire.jpg",
+    "width": 450,
+    "height": 600
+  },
+  "holy-mans-rebellion-1901": {
+    "alt": "Soldiers crouch beside a field gun at the edge of a wood",
+    "caption": "Siamese soldiers during the Holy Man's Rebellion, 1901. National Archives of Thailand",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Thai_Soldiers_with_Field_Gun_at_Holy_Man%27s_Rebellion.png",
+    "width": 900,
+    "height": 373
+  },
+  "innocent-iii-666-years": {
+    "alt": "Painted portrait of a young pope in a tall pointed tiara",
+    "caption": "Pope Innocent III, fresco at Subiaco, 13th century",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pope_Innocent_III_(Monastery_of_Subiaco).jpg",
+    "width": 728,
+    "height": 900
   },
   "isaac-newton-2060": {
     "alt": "Portrait of Isaac Newton with long gray hair and a dark robe",
@@ -103,12 +207,60 @@
     "width": 747,
     "height": 900
   },
+  "joachim-of-fiore": {
+    "alt": "A long red dragon with seven heads curling across a page",
+    "caption": "The seven-headed dragon, from Joachim of Fiore's Book of Figures, 13th century",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Seven-Headed_Dragon._Liber_Figurarum._Southern_Italy._1200s..jpg",
+    "width": 500,
+    "height": 331
+  },
+  "john-napier": {
+    "alt": "Bearded man in black with a white ruff, seated beside a table of books",
+    "caption": "John Napier, 1616",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Napier_of_Merchiston,_1616.jpg",
+    "width": 806,
+    "height": 900
+  },
+  "jupiter-effect": {
+    "alt": "The planet Jupiter, half in shadow, with bands of cream and orange",
+    "caption": "Jupiter seen by the Cassini spacecraft, 2000. Photo: NASA/JPL/Space Science Institute",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Jupiter_from_Cassini.jpg",
+    "width": 720,
+    "height": 900
+  },
   "kali-yuga-and-kalki": {
     "alt": "A crowned warrior rides a white horse with a raised sword",
     "caption": "Kalki, print after Raja Ravi Varma",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Kalki_Avatar_by_Ravi_Varma.jpg",
     "width": 650,
+    "height": 900
+  },
+  "large-hadron-collider": {
+    "alt": "Two round magnet sections, cut open to show their copper coils",
+    "caption": "Sections of the collider's magnets. Photo: Ajheindel",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:LHC_magnet_types.jpg",
+    "width": 900,
+    "height": 580
+  },
+  "martin-luther": {
+    "alt": "Man in a black cap and black robe against a blue background",
+    "caption": "Martin Luther, by Lucas Cranach the Elder, 1528",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg",
+    "width": 568,
+    "height": 900
+  },
+  "martin-of-tours": {
+    "alt": "A young knight on a white horse cuts his cloak in two to share with a beggar",
+    "caption": "El Greco, Saint Martin and the Beggar, 1597-1599. National Gallery of Art",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:El_Greco_(Domenikos_Theotokopoulos),_Saint_Martin_and_the_Beggar,_1597-1599,_NGA_1164.jpg",
+    "width": 486,
     "height": 900
   },
   "mayan-calendar-2012": {
@@ -127,6 +279,22 @@
     "width": 796,
     "height": 900
   },
+  "michael-stifel": {
+    "alt": "Printed page with a square divided into smaller boxes of numbers",
+    "caption": "A page of Michael Stifel's Arithmetica Integra, 1544",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Michael_Stifel%27s_Arithmetica_Integra_(1544)_p225_cropped.tif",
+    "width": 500,
+    "height": 679
+  },
+  "montanist-new-jerusalem": {
+    "alt": "Saint John sits on a rock and looks at a walled city of towers",
+    "caption": "The New Jerusalem, Cloisters Apocalypse, c. 1330",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cloisters_Apocalypse_-_New_Jerusalem.jpg",
+    "width": 900,
+    "height": 793
+  },
   "mother-shipton-1881": {
     "alt": "Woodcut of a hunched Mother Shipton facing a man on a tower",
     "caption": "Mother Shipton and Cardinal Wolsey, as reprinted in 1881",
@@ -134,6 +302,22 @@
     "source": "https://commons.wikimedia.org/wiki/File:Mother_Shipton_and_Cardinal_Wolsey.png",
     "width": 616,
     "height": 467
+  },
+  "munster-new-jerusalem": {
+    "alt": "Bearded man with a heavy chain and a scepter, posed like a king",
+    "caption": "Jan van Leiden as king of Munster, by Heinrich Aldegrever, 1536. National Gallery of Art",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Heinrich_Aldegrever,_Jan_van_Leyden,_NGA_3531.jpg",
+    "width": 645,
+    "height": 900
+  },
+  "nibiru-2003": {
+    "alt": "A dark blue planet floating alone among the stars",
+    "caption": "A planet without a star, as imagined by a NASA artist. Image: NASA/JPL-Caltech",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Alone_in_Space_-_Astronomers_Find_New_Kind_of_Planet.jpg",
+    "width": 900,
+    "height": 675
   },
   "norse-ragnarok": {
     "alt": "Gods and giants fight amid flames",
@@ -151,6 +335,14 @@
     "width": 732,
     "height": 900
   },
+  "onset-of-mappo": {
+    "alt": "Red wooden temple hall with the face of a golden Buddha showing through a round window",
+    "caption": "The Phoenix Hall of the Byodo-in, Uji, a temple dating from the 1050s",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Byodoin-PhoenixHall-M1264.jpg",
+    "width": 900,
+    "height": 594
+  },
   "prophecy-of-the-popes": {
     "alt": "A printed page of Latin phrases beside the names of popes",
     "caption": "A page of the prophecy in Arnold Wion's Lignum Vitae, 1595",
@@ -165,6 +357,22 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Mary_Bateman.jpg",
     "width": 661,
+    "height": 900
+  },
+  "revelation-12-sign-2017": {
+    "alt": "The constellation Virgo drawn as a winged woman in a pink dress",
+    "caption": "Virgo, from Urania's Mirror, 1825",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sidney_Hall_-_Urania%27s_Mirror_-_Virgo.jpg",
+    "width": 900,
+    "height": 632
+  },
+  "roquetaillade-antichrist": {
+    "alt": "A crowned figure in blue and orange robes receives two groups of followers",
+    "caption": "The Antichrist, from the Catalan Atlas, 1375",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Antechrist_in_the_Catalan_Atlas_(1375).jpg",
+    "width": 782,
     "height": 900
   },
   "rua-kenana-1927": {
@@ -183,6 +391,38 @@
     "width": 463,
     "height": 585
   },
+  "second-coming-500": {
+    "alt": "Carpenters building a large wooden ark",
+    "caption": "The building of Noah's Ark, Nuremberg Chronicle, 1493",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuremberg_chronicles_f_11r_1.png",
+    "width": 862,
+    "height": 735
+  },
+  "seekers-flood-prophecy": {
+    "alt": "Grainy photo of a dark disk with a dome on top",
+    "caption": "A supposed flying saucer, Passaic, New Jersey, 1952. Photo: George Stock",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Supposed_UFO,_Passaic,_New_Jersey_(cropped).jpg",
+    "width": 900,
+    "height": 698
+  },
+  "spaceship-arrival-1996": {
+    "alt": "Magazine cover showing a round yellow spaceship seizing a skyscraper",
+    "caption": "A flying saucer on the cover of Science Wonder Stories, November 1929. Art: Frank R. Paul",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Science_Wonder_Stories_Nov_1929_-_flying_saucer.jpg",
+    "width": 600,
+    "height": 813
+  },
+  "sudanese-mahdi-1881": {
+    "alt": "Bearded man in a white turban and robe",
+    "caption": "Muhammad Ahmad, the Mahdi, 19th century. Artist unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Muhammad_Ahmad_al-Mahdi.jpg",
+    "width": 702,
+    "height": 900
+  },
   "swedenborg-last-judgment": {
     "alt": "Portrait of Emanuel Swedenborg in a wig, holding a manuscript",
     "caption": "Per Krafft the Elder, Emanuel Swedenborg, c. 1766",
@@ -190,6 +430,38 @@
     "source": "https://commons.wikimedia.org/wiki/File:Emanuel_Swedenborg_full_portrait.jpg",
     "width": 693,
     "height": 900
+  },
+  "taki-unquy": {
+    "alt": "Two men carry the mummy of an Inca ancestor on a litter under the sun and moon",
+    "caption": "An Inca ancestor carried in procession, by Guaman Poma de Ayala",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Momia_Inca_-_Guaman_Poma_de_Ayala.jpg",
+    "width": 692,
+    "height": 900
+  },
+  "talmudic-year-6000": {
+    "alt": "Bearded scholars lean over a book at a table",
+    "caption": "Carl Schleicher, A Question from the Talmud, 19th century",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Carl_Schleicher_Eine_Streitfrage_aus_dem_Talmud.jpg",
+    "width": 900,
+    "height": 739
+  },
+  "terror-of-1000": {
+    "alt": "A pope in a red cloak stands beside a hairy horned devil",
+    "caption": "Pope Sylvester II and the Devil, German manuscript, c. 1460",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Silvester_II._and_the_Devil_Cod._Pal._germ._137_f216v.jpg",
+    "width": 463,
+    "height": 620
+  },
+  "toledo-planetary-alignment": {
+    "alt": "The planet Jupiter drawn as a crowned king in a chariot pulled by eagles",
+    "caption": "Jupiter, from an astrology book by Guido Bonatti, 1550 edition",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jupiter-bonatti.png",
+    "width": 572,
+    "height": 403
   },
   "war-of-the-worlds-1938": {
     "alt": "Orson Welles surrounded by reporters taking notes",
@@ -207,6 +479,14 @@
     "width": 470,
     "height": 663
   },
+  "wellington-buthelezi-1920s": {
+    "alt": "Man in a dark suit seated at a desk",
+    "caption": "Marcus Garvey, whose movement inspired Buthelezi, in 1924. Library of Congress",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Marcus_Garvey_1924-08-05.jpg",
+    "width": 587,
+    "height": 900
+  },
   "xhosa-cattle-killing": {
     "alt": "Two young women in wraps, Nonkosi on the left and Nongqawuse on the right",
     "caption": "Nongqawuse (right) and Nonkosi",
@@ -214,5 +494,21 @@
     "source": "https://commons.wikimedia.org/wiki/File:Nongqawuse_and_Nonkosi.jpg",
     "width": 434,
     "height": 721
+  },
+  "y2k-computer-bug": {
+    "alt": "People around a conference table in front of wall screens",
+    "caption": "US emergency managers on watch for Y2K, December 31, 1999. Photo: Greg Mathieson / FEMA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:FEMA_-_666_-_Photograph_by_Greg_Mathieson_taken_on_12-31-1999_in_District_of_Columbia.jpg",
+    "width": 900,
+    "height": 569
+  },
+  "yellow-turbans-184": {
+    "alt": "Armored riders with long spears chase rebels across a Chinese woodblock print",
+    "caption": "Fighting the Yellow Turbans, Qing dynasty illustration",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Three_Brothers_during_the_Yellow_Turban_Rebellion.jpg",
+    "width": 500,
+    "height": 413
   }
 }
